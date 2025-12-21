@@ -1,0 +1,49 @@
+//
+//  Config.swift.template
+//  FlightSearch
+//
+//  Template file for API configuration and project references
+//
+//  SETUP: Copy this file to Config.swift and add your actual API keys
+//  The Config.swift file is gitignored and will not be committed.
+//
+
+import Foundation
+
+struct APIConfig {
+    // MARK: - RapidAPI Configuration (Flight Search)
+    static let rapidAPIKey = "YOUR_RAPIDAPI_KEY_HERE"
+    static let rapidAPIHost = "booking-com18.p.rapidapi.com"
+
+    // MARK: - Jira Configuration
+    static let jiraBaseURL = "https://YOUR_DOMAIN.atlassian.net"
+    static let jiraEmail = "YOUR_EMAIL@example.com"
+    static let jiraAPIToken = "YOUR_JIRA_API_TOKEN_HERE"
+
+    // Jira Project References
+    static let jiraProjectKey = "PROJECT_KEY"  // e.g., "FS" for FlightSearch
+    static let jiraTaskReferences = [
+        "FS-123": "Main flight search implementation",
+        "FS-124": "API integrations",
+        // Add your task IDs and descriptions here
+    ]
+
+    // MARK: - Figma Configuration
+    static let figmaAccessToken = "YOUR_FIGMA_PERSONAL_ACCESS_TOKEN_HERE"
+
+    // Figma Design References
+    static let figmaFileURLs = [
+        "Main Design": "https://www.figma.com/file/YOUR_FILE_ID",
+        "Components": "https://www.figma.com/file/YOUR_COMPONENTS_FILE_ID",
+        // Add your Figma file URLs here
+    ]
+
+    // MARK: - GitHub Configuration
+    static let githubAccessToken = "YOUR_GITHUB_PERSONAL_ACCESS_TOKEN_HERE"
+    static let githubUsername = "YOUR_GITHUB_USERNAME"
+
+    // GitHub Repository References
+    static let githubRepoOwner = "YOUR_USERNAME_OR_ORG"
+    static let githubRepoName = "FlightSearch"
+    static let githubRepoURL = "https://github.com/\(githubRepoOwner)/\(githubRepoName)"
+}

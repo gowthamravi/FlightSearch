@@ -11,8 +11,8 @@ import ServiceHandler
 
 struct Header {
     static let headers = [
-        "X-RapidAPI-Key": "48c3fabb4amsh6fd9f268c936b86p1bb588jsn29b532172b95",
-        "X-RapidAPI-Host": "booking-com18.p.rapidapi.com"
+        "X-RapidAPI-Key": APIConfig.rapidAPIKey,
+        "X-RapidAPI-Host": APIConfig.rapidAPIHost
     ]
 }
 struct Requests {
