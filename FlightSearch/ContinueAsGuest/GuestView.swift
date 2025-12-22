@@ -13,7 +13,7 @@ struct GuestView: View {
     @StateObject private var viewModel: FlightSearchViewModel
 
     init() {
-        let service = FlightSearchingService(service: NetworkService())
+        let service = FlightSearchingRepository(service: NetworkService())
         let flightRepo = FlightRepository(service: service)
         let stationRepo = StationRepository()
         let vm = FlightSearchViewModel(

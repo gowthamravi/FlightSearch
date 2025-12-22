@@ -45,7 +45,7 @@ struct MainView: View {
 }
 
 #Preview {
-    let service = FlightSearchingService(service: NetworkService())
+    let service = FlightSearchingRepository(service: NetworkService())
     let flightRepo = FlightRepository(service: service)
     let stationRepo = StationRepository()
     let viewModel = FlightSearchViewModel(

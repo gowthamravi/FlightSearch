@@ -8,9 +8,9 @@
 import Foundation
 
 final class FlightRepository: FlightRepositoryProtocol {
-    private let service: FlightSearching
+    private let service: FlightSearchingRepository
 
-    init(service: FlightSearching) {
+    init(service: FlightSearchingRepository) {
         self.service = service
     }
 

@@ -11,12 +11,13 @@
 		35221F75008A093D38C4CD17 /* PassengerSelectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A524D10B3DA580B1315D4B4 /* PassengerSelectionViewModel.swift */; };
 		46BCEC392EF98887002995C7 /* Passenger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BCEC362EF98887002995C7 /* Passenger.swift */; };
 		46BCEC3A2EF98887002995C7 /* Passengers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BCEC372EF98887002995C7 /* Passengers.swift */; };
+		46BCEC432EF9B732002995C7 /* FlightSearchingRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BCEC422EF9B732002995C7 /* FlightSearchingRepositoryProtocol.swift */; };
 		4C71F1C4246F5746ACE02F65 /* StationRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C93FD804F45F30991D1BE3D /* StationRepositoryProtocol.swift */; };
 		53CB89D9485543E3F9CBAE41 /* FlightSearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 243C3E4570826BE089B9D8CD /* FlightSearchViewModel.swift */; };
 		6B85EEA84941A016BF814F53 /* StationSelectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0335EE75D39984B24D01115E /* StationSelectionViewModel.swift */; };
 		9604973CF8027BC53E36C1A3 /* FlightRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7BB99156D8B18FFDA12C38 /* FlightRepository.swift */; };
 		A0DDB274BF7485205213B1B3 /* StationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40723B9E8A2C2D1C8669ADA0 /* StationRepository.swift */; };
-		A341ACA02AF7B7F700CF69E5 /* Trips.swift in Sources */ = {isa = PBXBuildFile; fileRef = A341AC9F2AF7B7F700CF69E5 /* Trips.swift */; };
+		A341ACA02AF7B7F700CF69E5 /* FlightModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A341AC9F2AF7B7F700CF69E5 /* FlightModel.swift */; };
 		A341ACA32AF7B9E600CF69E5 /* FlightsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A341ACA22AF7B9E600CF69E5 /* FlightsListView.swift */; };
 		A341ACA72AF7C8BE00CF69E5 /* String+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = A341ACA62AF7C8BE00CF69E5 /* String+Extension.swift */; };
 		A341ACAB2AF7C8ED00CF69E5 /* NoFlightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A341ACAA2AF7C8ED00CF69E5 /* NoFlightView.swift */; };
@@ -33,7 +34,7 @@
 		A3829BE52AF2EA2B00B927FF /* Requests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3829BE42AF2EA2B00B927FF /* Requests.swift */; };
 		A3829BE72AF2EA3E00B927FF /* URL+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3829BE62AF2EA3E00B927FF /* URL+Extension.swift */; };
 		A3829BEB2AF2EF5400B927FF /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3829BEA2AF2EF5400B927FF /* Station.swift */; };
-		A3B5EC3A2AF41141002EC7DE /* FlightSearchingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B5EC392AF41141002EC7DE /* FlightSearchingService.swift */; };
+		A3B5EC3A2AF41141002EC7DE /* FlightSearchingRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B5EC392AF41141002EC7DE /* FlightSearchingRepository.swift */; };
 		A3DAB6A82AF7B62D00B3E1B2 /* ServiceHandler in Frameworks */ = {isa = PBXBuildFile; productRef = A3DAB6A72AF7B62D00B3E1B2 /* ServiceHandler */; };
 		CD2CCF95830D8CC79F40354B /* StationListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A37A7A412AF6DBF6003789FC /* StationListView.swift */; };
 		E3066141A0BBD5E52FB66443 /* FlightRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA5A38CA1665D65ED2499B67 /* FlightRepositoryProtocol.swift */; };
@@ -61,9 +62,10 @@
 		40723B9E8A2C2D1C8669ADA0 /* StationRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StationRepository.swift; sourceTree = "<group>"; };
 		46BCEC362EF98887002995C7 /* Passenger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Passenger.swift; sourceTree = "<group>"; };
 		46BCEC372EF98887002995C7 /* Passengers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Passengers.swift; sourceTree = "<group>"; };
+		46BCEC422EF9B732002995C7 /* FlightSearchingRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightSearchingRepositoryProtocol.swift; sourceTree = "<group>"; };
 		5A6AB57C61614CE2838803C6 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		7A524D10B3DA580B1315D4B4 /* PassengerSelectionViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PassengerSelectionViewModel.swift; sourceTree = "<group>"; };
-		A341AC9F2AF7B7F700CF69E5 /* Trips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trips.swift; sourceTree = "<group>"; };
+		A341AC9F2AF7B7F700CF69E5 /* FlightModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightModel.swift; sourceTree = "<group>"; };
 		A341ACA22AF7B9E600CF69E5 /* FlightsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightsListView.swift; sourceTree = "<group>"; };
 		A341ACA62AF7C8BE00CF69E5 /* String+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extension.swift"; sourceTree = "<group>"; };
 		A341ACAA2AF7C8ED00CF69E5 /* NoFlightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoFlightView.swift; sourceTree = "<group>"; };
@@ -82,7 +84,7 @@
 		A3829BE42AF2EA2B00B927FF /* Requests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Requests.swift; sourceTree = "<group>"; };
 		A3829BE62AF2EA3E00B927FF /* URL+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URL+Extension.swift"; sourceTree = "<group>"; };
 		A3829BEA2AF2EF5400B927FF /* Station.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Station.swift; sourceTree = "<group>"; };
-		A3B5EC392AF41141002EC7DE /* FlightSearchingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightSearchingService.swift; sourceTree = "<group>"; };
+		A3B5EC392AF41141002EC7DE /* FlightSearchingRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightSearchingRepository.swift; sourceTree = "<group>"; };
 		BB7BB99156D8B18FFDA12C38 /* FlightRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlightRepository.swift; sourceTree = "<group>"; };
 		CA5A38CA1665D65ED2499B67 /* FlightRepositoryProtocol.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlightRepositoryProtocol.swift; sourceTree = "<group>"; };
 		ED4E73CD2B8F1446004F8882 /* NavigationPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationPath.swift; sourceTree = "<group>"; };
@@ -119,8 +121,6 @@
 			children = (
 				CA5A38CA1665D65ED2499B67 /* FlightRepositoryProtocol.swift */,
 				BB7BB99156D8B18FFDA12C38 /* FlightRepository.swift */,
-				2C93FD804F45F30991D1BE3D /* StationRepositoryProtocol.swift */,
-				40723B9E8A2C2D1C8669ADA0 /* StationRepository.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
@@ -136,68 +136,114 @@
 			path = Features;
 			sourceTree = "<group>";
 		};
-		46BCEC2E2EF9856E002995C7 /* Views */ = {
+		46BCEC2E2EF9856E002995C7 /* View */ = {
 			isa = PBXGroup;
 			children = (
 				A37A7A272AF5A14B003789FC /* FlightSearchView.swift */,
 			);
-			path = Views;
+			path = View;
 			sourceTree = "<group>";
 		};
-		46BCEC2F2EF985B4002995C7 /* ViewModels */ = {
+		46BCEC2F2EF985B4002995C7 /* ViewModel */ = {
 			isa = PBXGroup;
 			children = (
 				243C3E4570826BE089B9D8CD /* FlightSearchViewModel.swift */,
 			);
-			path = ViewModels;
+			path = ViewModel;
 			sourceTree = "<group>";
 		};
-		46BCEC302EF985EC002995C7 /* Views */ = {
+		46BCEC302EF985EC002995C7 /* View */ = {
 			isa = PBXGroup;
 			children = (
 				A37A7A412AF6DBF6003789FC /* StationListView.swift */,
 			);
-			path = Views;
+			path = View;
 			sourceTree = "<group>";
 		};
-		46BCEC332EF9868B002995C7 /* Models */ = {
+		46BCEC332EF9868B002995C7 /* Model */ = {
 			isa = PBXGroup;
 			children = (
 				A3829BEA2AF2EF5400B927FF /* Station.swift */,
 			);
-			path = Models;
+			path = Model;
 			sourceTree = "<group>";
 		};
-		46BCEC342EF986B6002995C7 /* ViewModels */ = {
+		46BCEC342EF986B6002995C7 /* ViewModel */ = {
 			isa = PBXGroup;
 			children = (
 				0335EE75D39984B24D01115E /* StationSelectionViewModel.swift */,
 			);
-			path = ViewModels;
+			path = ViewModel;
 			sourceTree = "<group>";
 		};
-		46BCEC352EF986C7002995C7 /* Views */ = {
+		46BCEC352EF986C7002995C7 /* View */ = {
 			isa = PBXGroup;
 			children = (
 				A341ACA22AF7B9E600CF69E5 /* FlightsListView.swift */,
 				A341ACAA2AF7C8ED00CF69E5 /* NoFlightView.swift */,
 			);
-			path = Views;
+			path = View;
 			sourceTree = "<group>";
 		};
 		46BCEC3C2EF9888D002995C7 /* Passenger */ = {
 			isa = PBXGroup;
 			children = (
+				46BCEC3D2EF9B47F002995C7 /* Views */,
+				A8C57F007A27703A1E47D0BC /* ViewModels */,
+			);
+			path = Passenger;
+			sourceTree = "<group>";
+		};
+		46BCEC3D2EF9B47F002995C7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
 				46BCEC362EF98887002995C7 /* Passenger.swift */,
 				46BCEC372EF98887002995C7 /* Passengers.swift */,
 			);
-			path = Passenger;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		46BCEC3E2EF9B4D7002995C7 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				A341AC9F2AF7B7F700CF69E5 /* FlightModel.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		46BCEC3F2EF9B4F1002995C7 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				A3829BE22AF2EA0E00B927FF /* BaseURL.swift */,
+				A3829BE42AF2EA2B00B927FF /* Requests.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		46BCEC402EF9B5FC002995C7 /* Repository */ = {
+			isa = PBXGroup;
+			children = (
+				2C93FD804F45F30991D1BE3D /* StationRepositoryProtocol.swift */,
+				40723B9E8A2C2D1C8669ADA0 /* StationRepository.swift */,
+			);
+			path = Repository;
+			sourceTree = "<group>";
+		};
+		46BCEC412EF9B706002995C7 /* Repository */ = {
+			isa = PBXGroup;
+			children = (
+				46BCEC422EF9B732002995C7 /* FlightSearchingRepositoryProtocol.swift */,
+				A3B5EC392AF41141002EC7DE /* FlightSearchingRepository.swift */,
+			);
+			path = Repository;
 			sourceTree = "<group>";
 		};
 		A341ACA12AF7B9C400CF69E5 /* Flights */ = {
 			isa = PBXGroup;
 			children = (
-				46BCEC352EF986C7002995C7 /* Views */,
+				46BCEC3E2EF9B4D7002995C7 /* Model */,
+				46BCEC352EF986C7002995C7 /* View */,
+				19E46DC7CB2345BE5D840441 /* Repositories */,
 			);
 			path = Flights;
 			sourceTree = "<group>";
@@ -226,15 +272,11 @@
 				A37A7A342AF5AE3B003789FC /* ContinueAsGuest */,
 				46BCEC2D2EF98516002995C7 /* Features */,
 				A37A7A322AF5ADE8003789FC /* Extensions */,
-				A3829BE22AF2EA0E00B927FF /* BaseURL.swift */,
-				A3829BE42AF2EA2B00B927FF /* Requests.swift */,
+				46BCEC3F2EF9B4F1002995C7 /* Networking */,
 				5A6AB57C61614CE2838803C6 /* Config.swift */,
-				A341AC9F2AF7B7F700CF69E5 /* Trips.swift */,
 				A378D8652AF19C16003D3BDB /* Assets.xcassets */,
 				EDB4F73F2B76A8090092D19B /* airport.json */,
 				A378D8672AF19C16003D3BDB /* Preview Content */,
-				19E46DC7CB2345BE5D840441 /* Repositories */,
-				A8C57F007A27703A1E47D0BC /* ViewModels */,
 			);
 			path = FlightSearch;
 			sourceTree = "<group>";
@@ -277,7 +319,6 @@
 				A378D8632AF19C15003D3BDB /* GuestView.swift */,
 				EDBDC2D72B90EA2C0016D07B /* MainView.swift */,
 				EDBDC2D92B90EB8D0016D07B /* FavouriteView.swift */,
-				A3B5EC392AF41141002EC7DE /* FlightSearchingService.swift */,
 			);
 			path = ContinueAsGuest;
 			sourceTree = "<group>";
@@ -285,8 +326,9 @@
 		A37A7A352AF5AE51003789FC /* FlightSearch */ = {
 			isa = PBXGroup;
 			children = (
-				46BCEC2F2EF985B4002995C7 /* ViewModels */,
-				46BCEC2E2EF9856E002995C7 /* Views */,
+				46BCEC412EF9B706002995C7 /* Repository */,
+				46BCEC2E2EF9856E002995C7 /* View */,
+				46BCEC2F2EF985B4002995C7 /* ViewModel */,
 			);
 			path = FlightSearch;
 			sourceTree = "<group>";
@@ -294,9 +336,10 @@
 		A37A7A442AF7145E003789FC /* Stations */ = {
 			isa = PBXGroup;
 			children = (
-				46BCEC342EF986B6002995C7 /* ViewModels */,
-				46BCEC332EF9868B002995C7 /* Models */,
-				46BCEC302EF985EC002995C7 /* Views */,
+				46BCEC332EF9868B002995C7 /* Model */,
+				46BCEC302EF985EC002995C7 /* View */,
+				46BCEC342EF986B6002995C7 /* ViewModel */,
+				46BCEC402EF9B5FC002995C7 /* Repository */,
 			);
 			path = Stations;
 			sourceTree = "<group>";
@@ -413,7 +456,7 @@
 				EDF746A12B7A90AB00C6AAD2 /* ActivityIndicator.swift in Sources */,
 				A341ACA32AF7B9E600CF69E5 /* FlightsListView.swift in Sources */,
 				A37A7A2B2AF5AC4E003789FC /* BorderedView+ViewModifier.swift in Sources */,
-				A341ACA02AF7B7F700CF69E5 /* Trips.swift in Sources */,
+				A341ACA02AF7B7F700CF69E5 /* FlightModel.swift in Sources */,
 				A37A7A462AF7147E003789FC /* ContentUnAvailableCustomView.swift in Sources */,
 				A341ACA72AF7C8BE00CF69E5 /* String+Extension.swift in Sources */,
 				EDBDC2D62B90B7C10016D07B /* Button+Extension.swift in Sources */,
@@ -422,7 +465,8 @@
 				A37A7A312AF5AD50003789FC /* StepperView+Extension.swift in Sources */,
 				A378D8622AF19C15003D3BDB /* FlightSearchApp.swift in Sources */,
 				A37A7A202AF59D64003789FC /* Date+Extension.swift in Sources */,
-				A3B5EC3A2AF41141002EC7DE /* FlightSearchingService.swift in Sources */,
+				46BCEC432EF9B732002995C7 /* FlightSearchingRepositoryProtocol.swift in Sources */,
+				A3B5EC3A2AF41141002EC7DE /* FlightSearchingRepository.swift in Sources */,
 				A3829BE72AF2EA3E00B927FF /* URL+Extension.swift in Sources */,
 				A3829BE32AF2EA0E00B927FF /* BaseURL.swift in Sources */,
 				A3829BEB2AF2EF5400B927FF /* Station.swift in Sources */,

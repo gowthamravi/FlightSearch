@@ -8,12 +8,7 @@
 import Foundation
 import ServiceHandler
 
-protocol FlightSearching {
-    func fetchStations() async throws -> Stations
-    func searchFlight(details: FlightSearchRequest) async throws -> FlightSearchResponse
-}
-
-class FlightSearchingService: FlightSearching {
+class FlightSearchingRepository: FlightSearchingRepositoryProtocol {
     private let service: NetworkServiable
 
     init(service: NetworkServiable) {
