@@ -14,7 +14,7 @@ enum StationType {
 
 struct Station: Codable, Identifiable {
     var id: String { code }
-    let code, name, country: String
+    let code, name, country, city: String
 }
 
 struct Stations: Codable {

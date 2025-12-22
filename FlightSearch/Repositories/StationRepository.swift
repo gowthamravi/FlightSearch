@@ -41,6 +41,7 @@ final class StationRepository: StationRepositoryProtocol {
         return stations.values.filter {
             $0.name.lowercased().contains(lowercasedQuery) ||
             $0.code.lowercased().contains(lowercasedQuery) ||
+            $0.city.lowercased().contains(lowercasedQuery) ||
             $0.country.lowercased().contains(lowercasedQuery)
         }.sorted { $0.code < $1.code }
     }
