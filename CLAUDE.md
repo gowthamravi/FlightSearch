@@ -2,6 +2,17 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## AI Agent Workflow
+
+When working on JIRA tickets or implementing new features, **ALWAYS** follow the comprehensive workflow documented in:
+**[.github/AGENT_WORKFLOW.md](.github/AGENT_WORKFLOW.md)**
+
+This workflow ensures:
+- Proper MVVM architecture analysis before implementation
+- Alignment with existing code patterns and project structure
+- Comprehensive testing and quality standards
+- Proper PR generation and documentation
+
 ## Project Overview
 
 FlightSearch is a SwiftUI-based iOS application for searching one-way flights. The app uses the Booking.com RapidAPI for flight search functionality and displays available flights with departure details.
