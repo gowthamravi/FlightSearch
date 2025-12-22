@@ -392,8 +392,40 @@ struct PassengerSelectionSheet: View {
     let passengerCount: PassengerCount
     let onUpdate: (PassengerCount) -> Void
 
+    @State private var passengerTuple: (adult: Int, teen: Int, childrens: Int, infants: Int)
+
+    init(isPresented: Binding<Bool>, passengerCount: PassengerCount, onUpdate: @escaping (PassengerCount) -> Void) {
+        self._isPresented = isPresented
+        self.passengerCount = passengerCount
+        self.onUpdate = onUpdate
+        // Convert PassengerCount to tuple format
+        self._passengerTuple = State(initialValue: (
+            adult: passengerCount.adults,
+            teen: passengerCount.teens,
+            childrens: passengerCount.children,
+            infants: passengerCount.infants
+        ))
+    }
+
     var body: some View {
-        Text("Passenger selection coming soon")
+        Passengers(
+            isPresented: $isPresented,
+            passengerList: Binding(
+                get: { passengerTuple },
+                set: { newValue in
+                    passengerTuple = newValue
+                    // Convert tuple back to PassengerCount when user updates
+                    let updatedCount = PassengerCount(
+                        adults: newValue.adult,
+                        teens: newValue.teen,
+                        children: newValue.childrens,
+                        infants: newValue.infants
+                    )
+                    onUpdate(updatedCount)
+                }
+            )
+        )
+        .navigationBarBackButtonHidden(true)
     }
 }
 
