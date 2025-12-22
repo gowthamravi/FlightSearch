@@ -7,8 +7,14 @@
 
 import Foundation
 
-struct Station: Codable {
-    let code, name, country: String    
+enum StationType {
+    case origin
+    case destination
+}
+
+struct Station: Codable, Identifiable {
+    var id: String { code }
+    let code, name, country: String
 }
 
 struct Stations: Codable {

@@ -29,7 +29,7 @@ struct Requests {
     }
     
     struct FlightSearchAPI {
-        static func searchFlight(details: FlightSearch) -> Request<FlightSearchResponse> {
+        static func searchFlight(details: FlightSearchRequest) -> Request<FlightSearchResponse> {
             .init(
                 url: .init(baseURL: BaseURL.oneWaySearch, details: details)!,
                 httpMethod: .get,

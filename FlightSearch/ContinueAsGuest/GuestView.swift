@@ -6,11 +6,23 @@
 //
 
 import SwiftUI
+import ServiceHandler
 
 struct GuestView: View {
     @State private var isPresented = false
-    @StateObject private var flight = FlightSearch()
-    
+    @StateObject private var viewModel: FlightSearchViewModel
+
+    init() {
+        let service = FlightSearchingService(service: NetworkService())
+        let flightRepo = FlightRepository(service: service)
+        let stationRepo = StationRepository()
+        let vm = FlightSearchViewModel(
+            flightRepository: flightRepo,
+            stationRepository: stationRepo
+        )
+        _viewModel = StateObject(wrappedValue: vm)
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 30) {
@@ -29,13 +41,9 @@ struct GuestView: View {
                 .buttonStyle(FlightlyButton())
             }
             .navigationDestination(isPresented: $isPresented) {
-                MainView()
-                    .environmentObject(flight)
+                MainView(viewModel: viewModel)
                     .navigationBarBackButtonHidden()
             }
-           
-        } .onAppear {
-            flight.start()
         }
     }
 }

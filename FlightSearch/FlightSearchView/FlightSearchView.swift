@@ -10,14 +10,12 @@ import ServiceHandler
 import ActivityIndicatorView
 
 struct FlightSearchView: View {
-    @EnvironmentObject private var flight: FlightSearch
+    @StateObject private var viewModel: FlightSearchViewModel
     @EnvironmentObject private var router: Router
     @State private var showLoadingIndicator: Bool = false
-    @State private var selectedTripType: TripType = .oneWay
 
-    enum TripType {
-        case oneWay
-        case roundTrip
+    init(viewModel: FlightSearchViewModel) {
+        _viewModel = StateObject(wrappedValue: viewModel)
     }
 
     var body: some View {
@@ -34,7 +32,7 @@ struct FlightSearchView: View {
                         .padding(.top, 10)
 
                     // Trip Type Selector
-                    TripTypeSelector(selectedTripType: $selectedTripType)
+                    TripTypeSelector(selectedTripType: $viewModel.selectedTripType)
                         .padding(.horizontal)
                         .padding(.top, 20)
 
@@ -42,8 +40,7 @@ struct FlightSearchView: View {
                     ScrollView {
                         VStack(spacing: 20) {
                             // Search Card
-                            SearchCardView(selectedTripType: $selectedTripType, showLoadingIndicator: $showLoadingIndicator)
-                                .environmentObject(flight)
+                            SearchCardView(viewModel: viewModel, showLoadingIndicator: $showLoadingIndicator)
 
                             // Offer Zone Section
                             OfferZoneView()
@@ -91,7 +88,7 @@ struct HeaderView: View {
 
 // MARK: - Trip Type Selector
 struct TripTypeSelector: View {
-    @Binding var selectedTripType: FlightSearchView.TripType
+    @Binding var selectedTripType: FlightSearchViewModel.TripType
 
     var body: some View {
         HStack(spacing: 0) {
@@ -131,11 +128,18 @@ struct TripTypeSelector: View {
 
 // MARK: - Search Card View
 struct SearchCardView: View {
-    @Binding var selectedTripType: FlightSearchView.TripType
+    @ObservedObject var viewModel: FlightSearchViewModel
     @Binding var showLoadingIndicator: Bool
-    @EnvironmentObject private var flight: FlightSearch
     @State private var isPresented: Bool = false
     @State private var isErrorPresented: Bool = false
+
+    private let stationRepository: StationRepositoryProtocol
+
+    init(viewModel: FlightSearchViewModel, showLoadingIndicator: Binding<Bool>) {
+        self.viewModel = viewModel
+        self._showLoadingIndicator = showLoadingIndicator
+        self.stationRepository = StationRepository()
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -146,8 +150,12 @@ struct SearchCardView: View {
                     StationRowView(
                         icon: "airplane.departure",
                         label: "From",
-                        stationName: flight.origin?.name ?? "Mumbai",
-                        stationType: .origin
+                        stationName: viewModel.origin?.name ?? "Mumbai",
+                        stationType: .origin,
+                        stationRepository: stationRepository,
+                        onSelect: { station in
+                            viewModel.origin = station
+                        }
                     )
 
                     Divider()
@@ -156,14 +164,18 @@ struct SearchCardView: View {
                     StationRowView(
                         icon: "location.fill",
                         label: "To",
-                        stationName: flight.destination?.name ?? "Sydney",
-                        stationType: .destination
+                        stationName: viewModel.destination?.name ?? "Sydney",
+                        stationType: .destination,
+                        stationRepository: stationRepository,
+                        onSelect: { station in
+                            viewModel.destination = station
+                        }
                     )
                 }
 
                 // Swap Button
                 Button(action: {
-                    swapStations()
+                    viewModel.swapStations()
                 }) {
                     Image(systemName: "arrow.up.arrow.down.circle.fill")
                         .resizable()
@@ -182,25 +194,32 @@ struct SearchCardView: View {
                 // Depart Date
                 DateRowView(
                     label: "Depart",
-                    isReturnDate: false
+                    date: $viewModel.departureDate
                 )
-                .environmentObject(flight)
 
-                if selectedTripType == .roundTrip {
+                if viewModel.selectedTripType == .roundTrip {
                     // Return Date
                     DateRowView(
                         label: "Return Date",
-                        isReturnDate: true
+                        date: .constant(Date())
                     )
-                    .environmentObject(flight)
                 }
             }
 
             Divider()
 
             // Passenger Section
-            PassengerRowView()
-                .environmentObject(flight)
+            PassengerRowView(
+                passengerCount: viewModel.passengers,
+                onUpdate: { passengers in
+                    viewModel.updatePassengers(
+                        adults: passengers.adults,
+                        teens: passengers.teens,
+                        children: passengers.children,
+                        infants: passengers.infants
+                    )
+                }
+            )
 
             // Search Flight Button
             Button(action: {
@@ -220,24 +239,18 @@ struct SearchCardView: View {
         .cornerRadius(12)
         .shadow(color: Color.black.opacity(0.1), radius: 4, x: 0, y: 2)
         .sheet(isPresented: $isPresented) {
-            FlightsListView(flights: flight.flights, isPresented: $isPresented)
+            FlightsListView(flights: viewModel.flights, isPresented: $isPresented)
         }
         .sheet(isPresented: $isErrorPresented) {
             ContentUnAvailableCustomView(isPresented: $isErrorPresented)
         }
     }
 
-    private func swapStations() {
-        let temp = flight.origin
-        flight.origin = flight.destination
-        flight.destination = temp
-    }
-
     private func searchFlights() {
         Task {
             do {
                 showLoadingIndicator = true
-                try await flight.searchFlight()
+                try await viewModel.searchFlights()
                 isPresented = true
                 showLoadingIndicator = false
             } catch {
@@ -254,8 +267,9 @@ struct StationRowView: View {
     let label: String
     let stationName: String
     let stationType: StationType
+    let stationRepository: StationRepositoryProtocol
+    let onSelect: (Station) -> Void
     @State private var isPresented: Bool = false
-    @EnvironmentObject private var flight: FlightSearch
 
     var body: some View {
         Button(action: {
@@ -279,18 +293,22 @@ struct StationRowView: View {
             }
         }
         .sheet(isPresented: $isPresented) {
-            StationListView(isPresented: $isPresented, stationType: stationType)
-                .environmentObject(flight)
+            StationListView(
+                stationRepository: stationRepository,
+                isPresented: $isPresented,
+                stationType: stationType,
+                onSelect: onSelect
+            )
         }
     }
 }
 
+
 // MARK: - Date Row View
 struct DateRowView: View {
     let label: String
-    let isReturnDate: Bool
+    @Binding var date: Date
     @State private var isPresented: Bool = false
-    @EnvironmentObject var flight: FlightSearch
 
     var body: some View {
         Button(action: {
@@ -305,7 +323,7 @@ struct DateRowView: View {
                     Text(label)
                         .font(.system(size: 12))
                         .foregroundColor(.gray)
-                    Text(isReturnDate ? "Select Date" : flight.fromDate.toString)
+                    Text(date.toString)
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.black)
                 }
@@ -318,7 +336,7 @@ struct DateRowView: View {
             .cornerRadius(8)
         }
         .sheet(isPresented: $isPresented) {
-            SelectDateView(selectedDate: $flight.fromDate, isPresented: $isPresented)
+            SelectDateView(selectedDate: $date, isPresented: $isPresented)
                 .navigationBarBackButtonHidden(true)
         }
     }
@@ -326,8 +344,9 @@ struct DateRowView: View {
 
 // MARK: - Passenger Row View
 struct PassengerRowView: View {
+    let passengerCount: PassengerCount
+    let onUpdate: (PassengerCount) -> Void
     @State private var isPresented: Bool = false
-    @EnvironmentObject var flight: FlightSearch
 
     var body: some View {
         Button(action: {
@@ -351,22 +370,57 @@ struct PassengerRowView: View {
             }
         }
         .sheet(isPresented: $isPresented) {
-            Passengers(isPresented: $isPresented, passengerList: $flight.passengersList)
-                .navigationBarBackButtonHidden(true)
+            PassengerSelectionSheet(
+                isPresented: $isPresented,
+                passengerCount: passengerCount,
+                onUpdate: onUpdate
+            )
         }
     }
 
     private func passengerText() -> String {
-        let total = flight.passengersList.adult +
-                   flight.passengersList.teen +
-                   flight.passengersList.childrens +
-                   flight.passengersList.infants
-
-        if total == 1 {
+        if passengerCount.total == 1 && passengerCount.adults == 1 {
             return "1 Adult"
         } else {
-            return "\(total) Passengers"
+            return "\(passengerCount.total) Passengers"
         }
+    }
+}
+
+struct PassengerSelectionSheet: View {
+    @Binding var isPresented: Bool
+    let passengerCount: PassengerCount
+    let onUpdate: (PassengerCount) -> Void
+
+    var body: some View {
+        Text("Passenger selection coming soon")
+    }
+}
+
+// MARK: - Select Date View
+struct SelectDateView: View {
+    @Binding var selectedDate: Date
+    @Binding var isPresented: Bool
+
+    var body: some View {
+        VStack {
+            HStack {
+                Spacer()
+                Button {
+                    isPresented.toggle()
+                } label: {
+                    Text("Done")
+                }
+                .padding()
+            }
+
+            DatePicker("Select Departure Date", selection: $selectedDate, displayedComponents: .date)
+                .datePickerStyle(.graphical)
+                .padding()
+
+            Spacer()
+        }
+        .navigationTitle("Select Date")
     }
 }
 
@@ -448,7 +502,14 @@ struct RoundedCorner: Shape {
 }
 
 #Preview {
-    FlightSearchView()
-        .environmentObject(FlightSearch(service: FlightSearchingService(service: NetworkService())))
+    let service = FlightSearchingService(service: NetworkService())
+    let flightRepo = FlightRepository(service: service)
+    let stationRepo = StationRepository()
+    let viewModel = FlightSearchViewModel(
+        flightRepository: flightRepo,
+        stationRepository: stationRepo
+    )
+
+    FlightSearchView(viewModel: viewModel)
         .environmentObject(Router.shared)
 }

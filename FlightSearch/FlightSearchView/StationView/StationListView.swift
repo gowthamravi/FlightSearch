@@ -8,45 +8,80 @@
 import SwiftUI
 
 struct StationListView: View {
-    @EnvironmentObject private var flight: FlightSearch
+    @StateObject private var viewModel: StationSelectionViewModel
     @Binding var isPresented: Bool
     let stationType: StationType
-    @State private var searchText = ""
-    
+    let onSelect: (Station) -> Void
+
+    init(
+        stationRepository: StationRepositoryProtocol,
+        isPresented: Binding<Bool>,
+        stationType: StationType,
+        onSelect: @escaping (Station) -> Void
+    ) {
+        _viewModel = StateObject(wrappedValue: StationSelectionViewModel(stationRepository: stationRepository))
+        _isPresented = isPresented
+        self.stationType = stationType
+        self.onSelect = onSelect
+    }
+
     var body: some View {
-        
-        let list = stationLists
-        
         NavigationStack {
-            List(list.keys.sorted(), id: \.self) { key in
-                let station = list[key]
-                
-                Button {
-                    if stationType == .origin {
-                        flight.origin = station!
-                        //                            flight.destination = nil
-                    } else {
-                        flight.destination = station!
+            ZStack {
+                List(viewModel.filteredStations) { station in
+                    Button {
+                        onSelect(station)
+                        isPresented = false
+                    } label: {
+                        StationRowItem(station: station)
                     }
-                    isPresented.toggle()
-                } label: {
-                    StationRow(station: station)
+                    .buttonStyle(.plain)
                 }
-                .padding()
+                .navigationTitle(stationType == .origin ? "Choose Departure" : "Choose Destination")
+                .navigationBarTitleDisplayMode(.large)
+                .searchable(text: $viewModel.searchQuery, prompt: "Search by name, code, or country")
+                .toolbar {
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        Button("Cancel") {
+                            isPresented = false
+                        }
+                    }
+                }
+
+                if viewModel.isLoading {
+                    Color.black.opacity(0.3)
+                        .ignoresSafeArea()
+                    ProgressView("Loading stations...")
+                        .padding()
+                        .background(Color(.systemBackground))
+                        .cornerRadius(10)
+                        .shadow(radius: 10)
+                }
             }
-            .searchable(text: $searchText)
-            .navigationTitle("Choose Departure")
-            .navigationBarBackButtonHidden(true)
+        }
+        .task {
+            await viewModel.loadAllStations()
         }
     }
-    
-    private var stationLists: [String: Station] {
-        var list = flight.allStations
-        if !searchText.isEmpty {
-            list = list.filter{ (key: String, value: Station) in
-                value.country.lowercased().contains(searchText.lowercased()) ||  value.code.lowercased().contains(searchText.lowercased()) || value.name.lowercased().contains(searchText.lowercased())
+}
+
+struct StationRowItem: View {
+    let station: Station
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(station.name)
+                .font(.headline)
+            HStack {
+                Text(station.code)
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                Text("•")
+                    .foregroundColor(.secondary)
+                Text(station.country)
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
             }
         }
-        return list
     }
 }

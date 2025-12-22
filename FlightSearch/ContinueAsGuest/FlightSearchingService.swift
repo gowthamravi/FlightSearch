@@ -10,7 +10,7 @@ import ServiceHandler
 
 protocol FlightSearching {
     func fetchStations() async throws -> Stations
-    func searchFlight(details: FlightSearch) async throws -> FlightSearchResponse
+    func searchFlight(details: FlightSearchRequest) async throws -> FlightSearchResponse
 }
 
 class FlightSearchingService: FlightSearching {
@@ -23,8 +23,8 @@ class FlightSearchingService: FlightSearching {
     func fetchStations() async throws -> Stations {
         try await service.fetch(request: Requests.AirportStation.lists())
     }
-    
-    func searchFlight(details: FlightSearch) async throws -> FlightSearchResponse {
+
+    func searchFlight(details: FlightSearchRequest) async throws -> FlightSearchResponse {
         try await service.fetch(request: Requests.FlightSearchAPI.searchFlight(details: details))
     }
 }
