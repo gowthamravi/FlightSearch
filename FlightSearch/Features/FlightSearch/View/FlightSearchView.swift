@@ -21,29 +21,10 @@ struct FlightSearchView: View {
     var body: some View {
         NavigationStack(path: $router.path) {
             ZStack {
-                // Background color for header section
-                Color.blue
-                    .edgesIgnoringSafeArea(.top)
-
                 VStack(spacing: 0) {
-                    // Header Section
-                    HeaderView()
-                        .padding(.horizontal)
-                        .padding(.top, 10)
-
-                    // Trip Type Selector
-                    TripTypeSelector(selectedTripType: $viewModel.selectedTripType)
-                        .padding(.horizontal)
-                        .padding(.top, 20)
-
-                    // Main Content
                     ScrollView {
                         VStack(spacing: 20) {
-                            // Search Card
                             SearchCardView(viewModel: viewModel, showLoadingIndicator: $showLoadingIndicator)
-
-                            // Offer Zone Section
-                            OfferZoneView()
                         }
                         .padding(.horizontal)
                         .padding(.top, 20)
@@ -57,6 +38,8 @@ struct FlightSearchView: View {
                         .foregroundColor(.blue)
                 }
             }
+            .background(.white)
+            .navigationBarTitle("Flight Search", displayMode: .inline)
         }
     }
 }
@@ -148,7 +131,7 @@ struct SearchCardView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     // From Station
                     StationRowView(
-                        icon: "airplane.departure",
+                        icon: "",
                         label: "From",
                         stationName: viewModel.origin?.name ?? "Mumbai",
                         stationType: .origin,
@@ -162,7 +145,7 @@ struct SearchCardView: View {
 
                     // To Station
                     StationRowView(
-                        icon: "location.fill",
+                        icon: "",
                         label: "To",
                         stationName: viewModel.destination?.name ?? "Sydney",
                         stationType: .destination,
@@ -235,9 +218,6 @@ struct SearchCardView: View {
             }
         }
         .padding(16)
-        .background(Color.white)
-        .cornerRadius(12)
-        .shadow(color: Color.black.opacity(0.1), radius: 4, x: 0, y: 2)
         .sheet(isPresented: $isPresented) {
             FlightsListView(flights: viewModel.flights, isPresented: $isPresented)
         }
@@ -275,22 +255,8 @@ struct StationRowView: View {
         Button(action: {
             isPresented = true
         }) {
-            HStack(spacing: 12) {
-                Image(systemName: icon)
-                    .foregroundColor(.gray)
-                    .frame(width: 24)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(label)
-                        .font(.system(size: 12))
-                        .foregroundColor(.gray)
-                    Text(stationName)
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundColor(.black)
-                }
-
-                Spacer()
-            }
+            Text(stationName)
+            .customBoarderStyle()
         }
         .sheet(isPresented: $isPresented) {
             StationListView(
@@ -309,31 +275,15 @@ struct DateRowView: View {
     let label: String
     @Binding var date: Date
     @State private var isPresented: Bool = false
-
+    
     var body: some View {
         Button(action: {
             isPresented = true
         }) {
-            HStack(spacing: 8) {
-                Image(systemName: "calendar")
-                    .foregroundColor(.gray)
-                    .frame(width: 24)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(label)
-                        .font(.system(size: 12))
-                        .foregroundColor(.gray)
-                    Text(date.toString)
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundColor(.black)
-                }
-
-                Spacer()
-            }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 12)
-            .background(Color(UIColor.systemGray6))
-            .cornerRadius(8)
+            Text("\(label): \(date.toString)")
+                .customBoarderStyle()
+                .padding(.vertical, 8)
+                .cornerRadius(8)
         }
         .sheet(isPresented: $isPresented) {
             SelectDateView(selectedDate: $date, isPresented: $isPresented)
@@ -353,20 +303,8 @@ struct PassengerRowView: View {
             isPresented = true
         }) {
             HStack(spacing: 12) {
-                Image(systemName: "person.fill")
-                    .foregroundColor(.gray)
-                    .frame(width: 24)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Passengers")
-                        .font(.system(size: 12))
-                        .foregroundColor(.gray)
-                    Text(passengerText())
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundColor(.black)
-                }
-
-                Spacer()
+                Text("Passengers: \(passengerText())")
+                    .customBoarderStyle()
             }
         }
         .sheet(isPresented: $isPresented) {

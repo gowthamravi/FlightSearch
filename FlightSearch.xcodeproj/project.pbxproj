@@ -128,9 +128,9 @@
 		46BCEC2D2EF98516002995C7 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				A37A7A352AF5AE51003789FC /* FlightSearch */,
 				A341ACA12AF7B9C400CF69E5 /* Flights */,
 				A37A7A442AF7145E003789FC /* Stations */,
-				A37A7A352AF5AE51003789FC /* FlightSearch */,
 				46BCEC3C2EF9888D002995C7 /* Passenger */,
 			);
 			path = Features;
