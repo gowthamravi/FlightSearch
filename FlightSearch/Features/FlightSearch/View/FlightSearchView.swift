@@ -21,10 +21,29 @@ struct FlightSearchView: View {
     var body: some View {
         NavigationStack(path: $router.path) {
             ZStack {
+                // Background color for header section
+                Color.blue
+                    .edgesIgnoringSafeArea(.top)
+
                 VStack(spacing: 0) {
+                    // Header Section
+                    HeaderView()
+                        .padding(.horizontal)
+                        .padding(.top, 10)
+
+                    // Trip Type Selector
+                    TripTypeSelector(selectedTripType: $viewModel.selectedTripType)
+                        .padding(.horizontal)
+                        .padding(.top, 20)
+
+                    // Main Content
                     ScrollView {
                         VStack(spacing: 20) {
+                            // Search Card
                             SearchCardView(viewModel: viewModel, showLoadingIndicator: $showLoadingIndicator)
+
+                            // Offer Zone Section
+                            OfferZoneView()
                         }
                         .padding(.horizontal)
                         .padding(.top, 20)
@@ -38,8 +57,7 @@ struct FlightSearchView: View {
                         .foregroundColor(.blue)
                 }
             }
-            .background(.white)
-            .navigationBarTitle("Flight Search", displayMode: .inline)
+            .navigationBarHidden(true)
         }
     }
 }
@@ -218,6 +236,9 @@ struct SearchCardView: View {
             }
         }
         .padding(16)
+        .background(Color.white)
+        .cornerRadius(12)
+        .shadow(color: Color.black.opacity(0.1), radius: 4, x: 0, y: 2)
         .sheet(isPresented: $isPresented) {
             FlightsListView(flights: viewModel.flights, isPresented: $isPresented)
         }

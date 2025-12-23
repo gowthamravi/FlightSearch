@@ -23,3 +23,10 @@ Pods/
 
 # Carthage (if used)
 Carthage/Build/
+# Jira/Figma fetch scripts and data
+fetch_jira.py
+fetch_jira_full.py
+fetch_figma.py
+ticket_data.json
+figma_data.json
+figma_design.png
