@@ -28,10 +28,40 @@
 
 
 
-### Step 2: Gather Additional Context
+### Step 2: Fetch Figma Designs and Assets
 
-1. If the ticket involves UI changes, ask the user: *"This ticket involves UI changes. Do you have Figma designs or mockups to share? Please provide the Figma link or describe the UI requirements."*
-2. **Wait** for the user's response before proceeding.
+If the ticket includes a Figma link:
+
+1. **Fetch Figma Design Structure**:
+   * Use Figma API to get the node structure
+   * Identify all UI components and their hierarchy
+   * List all image/icon assets that need to be exported
+
+2. **Download Assets (Always PNG)**:
+   * **ALWAYS use PNG format** - never PDF or SVG
+   * Download at **all 3 scales** (@1x, @2x, @3x) directly from Figma API
+   * Use `format=png&scale=1`, `scale=2`, `scale=3` parameters
+   * **Do NOT ask permission** - proceed automatically
+
+3. **Create Asset Imagesets**:
+   * Create `.imageset` folders in `Assets.xcassets`
+   * Add all 3 PNG files per asset
+   * Generate proper `Contents.json` for each imageset
+
+4. **Asset Naming Convention**:
+   * Icons: `{IconName}.imageset/` with `{IconName}.png`, `{IconName}@2x.png`, `{IconName}@3x.png`
+   * Images: Same pattern
+
+Example Figma API calls:
+```bash
+# Get image URLs at each scale
+curl -H "X-Figma-Token: $TOKEN" \
+  "https://api.figma.com/v1/images/{FILE_ID}?ids={NODE_IDS}&format=png&scale=1"
+curl -H "X-Figma-Token: $TOKEN" \
+  "https://api.figma.com/v1/images/{FILE_ID}?ids={NODE_IDS}&format=png&scale=2"
+curl -H "X-Figma-Token: $TOKEN" \
+  "https://api.figma.com/v1/images/{FILE_ID}?ids={NODE_IDS}&format=png&scale=3"
+```
 
 ### Step 3: Create Implementation Plan
 
