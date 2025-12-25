@@ -32,28 +32,51 @@
 
 If the ticket includes a Figma link:
 
-1. **Fetch Figma Design Structure**:
-   * Use Figma API to get the node structure
-   * Identify all UI components and their hierarchy
-   * List all image/icon assets that need to be exported
+**IMPORTANT: Do NOT ask permission for any Figma operations. Proceed automatically.**
 
-2. **Download Assets (Always PNG)**:
+1. **Download Full Screen Image First**:
+   * Export the entire screen/frame as PNG at 2x scale
+   * Save to `/tmp/figma_design.png` for reference
+   * **This is your source of truth** - always compare against this image
+
+2. **Analyze Figma Design Structure**:
+   * Use Figma API to get the node structure with dimensions
+   * Extract **exact dimensions** (width x height) for every component
+   * Extract **exact colors** (hex values) for fills, strokes, text
+   * Extract **exact positions** (x, y coordinates) to understand layout
+   * Identify which elements are icons vs images vs vectors
+
+3. **Identify Correct Asset Node IDs**:
+   * Icons may be nested inside frames - find the correct exportable node
+   * If a node returns `null` when exporting, try the parent GROUP or FRAME
+   * Verify icon appearance by comparing with the full screen image
+
+4. **Download Assets (Always PNG)**:
    * **ALWAYS use PNG format** - never PDF or SVG
    * Download at **all 3 scales** (@1x, @2x, @3x) directly from Figma API
    * Use `format=png&scale=1`, `scale=2`, `scale=3` parameters
    * **Do NOT ask permission** - proceed automatically
+   * **Do NOT convert between formats** - download PNG directly
 
-3. **Create Asset Imagesets**:
+5. **Create Asset Imagesets**:
    * Create `.imageset` folders in `Assets.xcassets`
    * Add all 3 PNG files per asset
    * Generate proper `Contents.json` for each imageset
 
-4. **Asset Naming Convention**:
+6. **Asset Naming Convention**:
    * Icons: `{IconName}.imageset/` with `{IconName}.png`, `{IconName}@2x.png`, `{IconName}@3x.png`
    * Images: Same pattern
 
 Example Figma API calls:
 ```bash
+# Download full screen for reference
+curl -H "X-Figma-Token: $TOKEN" \
+  "https://api.figma.com/v1/images/{FILE_ID}?ids={SCREEN_NODE_ID}&format=png&scale=2"
+
+# Get node structure with dimensions
+curl -H "X-Figma-Token: $TOKEN" \
+  "https://api.figma.com/v1/files/{FILE_ID}/nodes?ids={NODE_ID}"
+
 # Get image URLs at each scale
 curl -H "X-Figma-Token: $TOKEN" \
   "https://api.figma.com/v1/images/{FILE_ID}?ids={NODE_IDS}&format=png&scale=1"
@@ -116,11 +139,57 @@ curl -H "X-Figma-Token: $TOKEN" \
 3. Fix any compilation errors or test failures.
 4. Only mark implementation as complete when the build succeeds and all tests pass.
 
+### Step 6: Verify UI Against Figma (CRITICAL)
+
+**Do NOT skip this step. Verify EVERY component against Figma.**
+
+1. **Component-by-Component Verification**:
+   * Open the Figma design image (`/tmp/figma_design.png`)
+   * Compare EACH UI component against the Figma design
+   * Check the following for every element:
+
+   | Check | What to Verify |
+   |-------|---------------|
+   | **Position** | Is the element in the correct location? (left/right/center) |
+   | **Size** | Does it match Figma dimensions? (width x height in pixels) |
+   | **Colors** | Are fill colors, stroke colors, text colors correct? (hex values) |
+   | **Icons** | Is the correct icon being used? Does it look like Figma? |
+   | **Spacing** | Are margins and paddings correct? |
+   | **Layout** | Is the layout structure correct? (HStack vs VStack vs ZStack) |
+   | **Typography** | Font size, weight, color matching? |
+
+2. **Common Mistakes to Avoid**:
+   * Using system icons (SF Symbols) instead of Figma assets
+   * Adding backgrounds/circles to icons when Figma shows none
+   * Wrong layout container (HStack instead of ZStack for overlays)
+   * Hardcoded colors that don't match Figma hex values
+   * Elements in wrong positions (left vs right)
+   * Missing or extra UI elements
+
+3. **Create Verification Checklist**:
+   ```
+   [ ] Header - positions, icons, sizes correct
+   [ ] Form fields - widths, borders, colors correct
+   [ ] Buttons - sizes, colors, icons (or no icons) correct
+   [ ] Icons - correct assets, no unwanted backgrounds
+   [ ] Spacing - matches Figma layout
+   [ ] Text - colors, sizes match Figma
+   ```
+
+4. **Fix All Discrepancies**:
+   * If anything doesn't match, fix it BEFORE marking complete
+   * Re-download assets if icons look wrong
+   * Adjust dimensions to match Figma exactly
+
+5. **Final Build Verification**:
+   * Build again after fixes
+   * Ensure no regressions
+
 ---
 
 ## Phase 3: Completion & PR Generation
 
-### Step 6: Summary and Next Steps
+### Step 7: Summary and Next Steps
 
 1. Provide a summary of what was implemented.
 2. List all files created or modified.
@@ -135,7 +204,7 @@ curl -H "X-Figma-Token: $TOKEN" \
 * Provide clear testing instructions.
 
 
-### Step 7: Present and Get Next Action
+### Step 8: Present and Get Next Action
 
 1. Show the generated PR description to the user.
 2. **Ask**: *"Here's the PR description I've generated. Would you like me to make any changes, or should I proceed to create the pull request now?"*
@@ -150,3 +219,27 @@ curl -H "X-Figma-Token: $TOKEN" \
 * **Never add commentary comments**—code should be self-documenting.
 * **Always ensure new Swift files are properly added to the Xcode project.**
 * Remember the ticket ID `(((ticket_id)))` for all references.
+
+### Figma Operations - NO Permission Required
+
+**Do NOT ask user permission for:**
+* Downloading Figma design images
+* Downloading asset icons/images
+* Fetching Figma node structure
+* Any Figma API calls
+* Re-downloading assets if they look wrong
+
+**Just proceed automatically.** The user has already granted permission by providing the Figma link.
+
+### Lessons Learned - Common Mistakes
+
+| Mistake | Correct Approach |
+|---------|-----------------|
+| Using SF Symbols instead of Figma icons | Always download icons from Figma |
+| Adding circle backgrounds to icons | Check Figma - most icons have NO background |
+| Using gradient when Figma shows solid color | Extract exact color from Figma |
+| Elements in wrong position | Check Figma x,y coordinates |
+| Wrong component dimensions | Use exact Figma width/height |
+| Using HStack when elements overlay | Use ZStack for overlapping elements |
+| Asking permission for Figma downloads | Never ask - just download |
+| Not verifying against Figma screenshot | Always compare final UI to Figma image |
