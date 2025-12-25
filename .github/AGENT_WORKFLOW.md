@@ -219,6 +219,7 @@ curl -H "X-Figma-Token: $TOKEN" \
 * **Never add commentary comments**—code should be self-documenting.
 * **Always ensure new Swift files are properly added to the Xcode project.**
 * Remember the ticket ID `(((ticket_id)))` for all references.
+* **Workflow updates must ALWAYS be committed to `main` branch directly** - never on feature branches.
 
 ### AUTONOMOUS OPERATION - NO Permission Required
 
