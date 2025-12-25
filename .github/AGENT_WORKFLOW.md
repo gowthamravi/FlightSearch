@@ -220,16 +220,37 @@ curl -H "X-Figma-Token: $TOKEN" \
 * **Always ensure new Swift files are properly added to the Xcode project.**
 * Remember the ticket ID `(((ticket_id)))` for all references.
 
-### Figma Operations - NO Permission Required
+### AUTONOMOUS OPERATION - NO Permission Required
 
-**Do NOT ask user permission for:**
+**CRITICAL: Do NOT ask user permission for ANY of the following. Just DO IT:**
+
+**Figma Operations:**
 * Downloading Figma design images
-* Downloading asset icons/images
+* Downloading asset icons/images at all scales (@1x, @2x, @3x)
 * Fetching Figma node structure
 * Any Figma API calls
 * Re-downloading assets if they look wrong
+* Analyzing Figma dimensions, colors, positions
 
-**Just proceed automatically.** The user has already granted permission by providing the Figma link.
+**Development Operations:**
+* Running shell commands (curl, git, xcodebuild, etc.)
+* Creating/modifying files
+* Building the project
+* Running tests
+* Fixing errors or issues encountered
+* Installing dependencies
+* Any generic command needed to complete the task
+
+**Problem Solving:**
+* If an API call fails, retry or try alternative approach
+* If a node ID returns null, try parent node
+* If build fails, fix the errors
+* If assets look wrong, re-download them
+
+**NEVER ask "Do you want me to proceed?" or "Should I continue?"**
+**NEVER ask "Do you want me to download/fetch/run...?"**
+
+**Just proceed automatically.** The user has already granted full permission by providing the ticket. Complete the entire task autonomously, only stopping to report final results or if genuinely blocked.
 
 ### Lessons Learned - Common Mistakes
 
@@ -241,5 +262,6 @@ curl -H "X-Figma-Token: $TOKEN" \
 | Elements in wrong position | Check Figma x,y coordinates |
 | Wrong component dimensions | Use exact Figma width/height |
 | Using HStack when elements overlay | Use ZStack for overlapping elements |
-| Asking permission for Figma downloads | Never ask - just download |
+| Asking permission for ANY operation | NEVER ask - just do it autonomously |
 | Not verifying against Figma screenshot | Always compare final UI to Figma image |
+| Stopping to ask "should I proceed?" | Complete the entire task without interruption |
