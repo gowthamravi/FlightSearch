@@ -34,38 +34,109 @@ If the ticket includes a Figma link:
 
 **IMPORTANT: Do NOT ask permission for any Figma operations. Proceed automatically.**
 
-1. **Download Full Screen Image First**:
-   * Export the entire screen/frame as PNG at 2x scale
-   * Save to `/tmp/figma_design.png` for reference
-   * **This is your source of truth** - always compare against this image
+#### 2.1 Download Full Screen Image First
+* Export the entire screen/frame as PNG at 2x scale
+* Save to `/tmp/figma_design.png` for reference
+* **This is your source of truth** - always compare against this image
 
-2. **Analyze Figma Design Structure**:
-   * Use Figma API to get the node structure with dimensions
-   * Extract **exact dimensions** (width x height) for every component
-   * Extract **exact colors** (hex values) for fills, strokes, text
-   * Extract **exact positions** (x, y coordinates) to understand layout
-   * Identify which elements are icons vs images vs vectors
+#### 2.2 Extract COMPLETE Specs BEFORE Writing Any Code
 
-3. **Identify Correct Asset Node IDs**:
-   * Icons may be nested inside frames - find the correct exportable node
-   * If a node returns `null` when exporting, try the parent GROUP or FRAME
-   * Verify icon appearance by comparing with the full screen image
+**CRITICAL: Do NOT write a single line of code until you have extracted ALL of the following:**
 
-4. **Download Assets (Always PNG)**:
-   * **ALWAYS use PNG format** - never PDF or SVG
-   * Download at **all 3 scales** (@1x, @2x, @3x) directly from Figma API
-   * Use `format=png&scale=1`, `scale=2`, `scale=3` parameters
-   * **Do NOT ask permission** - proceed automatically
-   * **Do NOT convert between formats** - download PNG directly
+```
+For EVERY component in the design, extract:
+├── Position (x, y coordinates)
+├── Size (width, height)
+├── Colors
+│   ├── Fill color (hex)
+│   ├── Stroke/Border color (hex)
+│   ├── Stroke width (px)
+│   └── Text color (hex)
+├── Corner radius
+├── Padding (internal spacing)
+├── Margin (spacing from other elements)
+├── Font (size, weight)
+└── Asset type (icon vs image vs vector)
+```
 
-5. **Create Asset Imagesets**:
-   * Create `.imageset` folders in `Assets.xcassets`
-   * Add all 3 PNG files per asset
-   * Generate proper `Contents.json` for each imageset
+**Create a specs document like this BEFORE coding:**
 
-6. **Asset Naming Convention**:
-   * Icons: `{IconName}.imageset/` with `{IconName}.png`, `{IconName}@2x.png`, `{IconName}@3x.png`
-   * Images: Same pattern
+```markdown
+## Figma Specs Extraction
+
+### Screen Dimensions
+- Width: 360px, Height: 800px
+
+### Component: Header
+- Background: #0085FF
+- Height: 200px
+- Horizontal padding: 20px
+
+### Component: Profile Image
+- Size: 36x36
+- Border: 1px white stroke
+- Type: IMAGE (not icon) - download from Figma
+
+### Component: Search Card
+- Background: #FFFFFF
+- Corner radius: 10px
+- Internal padding: 20px
+- Margin from edges: 18px
+
+### Component: From Field
+- Height: 52px
+- Border: 1px #EFEFEF
+- Corner radius: 10px
+- Left padding: 18px
+- Icon: DepartureIcon (download from Figma)
+
+### Component: Swap Button
+- Size: 40x40
+- Fill: #0085FF
+- Position: RIGHT side of From/To, INSIDE the fields
+- Vertical: Centered between From and To
+- Horizontal: 32px from right edge of fields (INSIDE, not outside)
+
+### Component: Return Date Field
+- Border: 1px #0085FF (BLUE, different from other fields)
+
+[... continue for ALL components]
+```
+
+#### 2.3 Identify ALL Assets to Download
+
+**List ALL icons and images BEFORE downloading:**
+
+| Asset Name | Type | Figma Node ID | Notes |
+|------------|------|---------------|-------|
+| ProfileImage | IMAGE | 1603:XXXX | Actual photo, not icon |
+| NotificationIcon | ICON | 1603:XXXX | Bell icon |
+| DepartureIcon | ICON | 1603:XXXX | Plane departure |
+| ArrivalIcon | ICON | 1603:XXXX | Plane arrival |
+| SwapArrowsIcon | ICON | 1603:XXXX | Two arrows |
+| TravellersIcon | ICON | 1603:XXXX | Person icon |
+| OfferBanner | IMAGE | 1603:XXXX | Promotional banner |
+| AddIcon | ICON | 1603:XXXX | Plus icon |
+
+#### 2.4 Download All Assets
+
+* **ALWAYS use PNG format** - never PDF or SVG
+* Download at **all 3 scales** (@1x, @2x, @3x) directly from Figma API
+* Use `format=png&scale=1`, `scale=2`, `scale=3` parameters
+* **Do NOT ask permission** - proceed automatically
+* **Distinguish icons from images** - icons are vectors, images are photos/banners
+
+#### 2.5 Create Asset Imagesets
+
+* Create `.imageset` folders in `Assets.xcassets`
+* Add all 3 PNG files per asset
+* Generate proper `Contents.json` for each imageset
+* Naming: `{AssetName}.imageset/` with `{AssetName}.png`, `{AssetName}@2x.png`, `{AssetName}@3x.png`
+
+#### 2.6 Verify Hidden Elements
+
+* Check `visible` property in Figma - some elements may be hidden (visible=false)
+* Don't implement hidden elements unless specified
 
 Example Figma API calls:
 ```bash
@@ -73,7 +144,7 @@ Example Figma API calls:
 curl -H "X-Figma-Token: $TOKEN" \
   "https://api.figma.com/v1/images/{FILE_ID}?ids={SCREEN_NODE_ID}&format=png&scale=2"
 
-# Get node structure with dimensions
+# Get node structure with ALL dimensions, colors, positions
 curl -H "X-Figma-Token: $TOKEN" \
   "https://api.figma.com/v1/files/{FILE_ID}/nodes?ids={NODE_ID}"
 
@@ -255,20 +326,69 @@ curl -H "X-Figma-Token: $TOKEN" \
 
 ### Lessons Learned - Common Mistakes
 
+#### Category 1: Asset & Icon Mistakes
+
 | Mistake | Correct Approach |
 |---------|-----------------|
 | Using SF Symbols instead of Figma icons | Always download icons from Figma |
 | Adding circle backgrounds to icons | Check Figma - most icons have NO background |
-| Using gradient when Figma shows solid color | Extract exact color from Figma |
-| Elements in wrong position | Check Figma x,y coordinates |
+| Using generic icon for profile image | Check if it's an IMAGE (photo) vs ICON - download actual photo from Figma |
+| Wrong/missing banner image | Identify correct promotional banner node and download it |
+| **Downloading wrong Figma node (with background)** | If SwiftUI code adds background (Circle, RoundedRectangle), download ONLY the inner icon node |
+| **Icon appears but looks wrong/duplicated** | Verify the correct node ID from Figma - download inner icon frame, not outer button container |
+| **Asset has unwanted background baked in** | Navigate to exact icon layer in Figma node hierarchy |
+
+#### Category 2: Dimension & Position Mistakes
+
+| Mistake | Correct Approach |
+|---------|-----------------|
+| Elements in wrong position | Extract EXACT x,y coordinates from Figma BEFORE coding |
 | Wrong component dimensions | Use exact Figma width/height |
+| **Swap button positioned OUTSIDE card** | Check Figma coordinates - swap button is INSIDE fields with padding, not overlapping outside |
+| **Using offset() to push elements outside** | Calculate exact position - use padding() to keep elements inside their container |
+| **Guessing element positions** | NEVER guess - always extract exact coordinates from Figma API |
+| **Element on wrong side (left vs right)** | Verify x-coordinate relative to parent container |
+
+#### Category 3: Color & Border Mistakes
+
+| Mistake | Correct Approach |
+|---------|-----------------|
+| Using gradient when Figma shows solid color | Extract exact hex color from Figma |
+| Missing borders on fields | Check Figma stroke property - each field may have individual border |
+| Wrong border color | Different fields may have different border colors (e.g., Return Date has BLUE border #0085FF, others have gray #EFEFEF) |
+| Hardcoded colors that don't match | Extract ALL hex values from Figma before coding |
+
+#### Category 4: Layout & Structure Mistakes
+
+| Mistake | Correct Approach |
+|---------|-----------------|
 | Using HStack when elements overlay | Use ZStack for overlapping elements |
+| **Pixel-perfect scaling approach** | Use RELATIVE padding/spacing - different iPhones have different sizes |
+| **Not using proper SwiftUI layout** | Use padding(.horizontal, X), spacing: X - not pixel calculations |
+
+#### Category 5: Process Mistakes
+
+| Mistake | Correct Approach |
+|---------|-----------------|
+| Writing code before extracting all specs | Extract COMPLETE specs for ALL components BEFORE writing any code |
+| Not downloading all assets first | Identify and download ALL icons/images BEFORE implementing |
+| Not verifying against Figma screenshot | Build and screenshot AFTER implementation to compare with Figma |
+| Making assumptions instead of verifying | NEVER assume - always verify against Figma API data |
 | Asking permission for ANY operation | NEVER ask - just do it autonomously |
-| Not verifying against Figma screenshot | Always compare final UI to Figma image |
 | Stopping to ask "should I proceed?" | Complete the entire task without interruption |
-| **Downloading wrong Figma node (with background)** | If SwiftUI code adds background (Circle, RoundedRectangle), download ONLY the inner icon node - not the full component with background. Check if code already renders background before downloading asset. |
-| **Icon appears but looks wrong/duplicated** | Verify the correct node ID from Figma. Icons inside buttons have separate node IDs - download the inner icon frame, not the outer button container. |
-| **Asset has unwanted background baked in** | Navigate to the exact icon layer in Figma node hierarchy. Use the specific node ID for just the vector/icon, not the parent frame that includes background fills. |
-| **Asking "Should I proceed?" multiple times** | NEVER ask. Not once, not for errors, not for downloads, not for anything. Just execute and report results. Zero questions = correct behavior. |
-| **Asking permission for error fixes** | When build fails or error occurs, just fix it. Don't ask "should I fix this?" - just fix it and continue. |
-| **Asking "yes to proceed" after each step** | Complete the ENTIRE task autonomously. Only stop to report final results. No checkpoints, no confirmations, no questions during execution. |
+| **Multiple correction cycles** | Get it right FIRST TIME by following complete extraction process |
+
+#### Category 6: Pre-Implementation Checklist
+
+**BEFORE writing any code, verify you have:**
+
+- [ ] Downloaded full screen Figma image for reference
+- [ ] Extracted specs for EVERY component (position, size, colors, borders, padding)
+- [ ] Listed ALL assets to download (icons vs images)
+- [ ] Downloaded ALL assets at @1x, @2x, @3x scales
+- [ ] Created ALL imagesets in Assets.xcassets
+- [ ] Identified any hidden elements (visible=false)
+- [ ] Understood relative spacing (padding values, not pixel-perfect)
+- [ ] Noted any special cases (e.g., Return Date has different border color)
+
+**Only after ALL above are complete, start writing code.**
