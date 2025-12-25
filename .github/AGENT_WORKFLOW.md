@@ -269,3 +269,6 @@ curl -H "X-Figma-Token: $TOKEN" \
 | **Downloading wrong Figma node (with background)** | If SwiftUI code adds background (Circle, RoundedRectangle), download ONLY the inner icon node - not the full component with background. Check if code already renders background before downloading asset. |
 | **Icon appears but looks wrong/duplicated** | Verify the correct node ID from Figma. Icons inside buttons have separate node IDs - download the inner icon frame, not the outer button container. |
 | **Asset has unwanted background baked in** | Navigate to the exact icon layer in Figma node hierarchy. Use the specific node ID for just the vector/icon, not the parent frame that includes background fills. |
+| **Asking "Should I proceed?" multiple times** | NEVER ask. Not once, not for errors, not for downloads, not for anything. Just execute and report results. Zero questions = correct behavior. |
+| **Asking permission for error fixes** | When build fails or error occurs, just fix it. Don't ask "should I fix this?" - just fix it and continue. |
+| **Asking "yes to proceed" after each step** | Complete the ENTIRE task autonomously. Only stop to report final results. No checkpoints, no confirmations, no questions during execution. |
