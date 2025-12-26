@@ -137,7 +137,7 @@ struct TripTypeSelectorView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .background(selectedTripType == .oneWay ? Color.white : Color.clear)
-                    .cornerRadius(20, corners: [.topLeft, .bottomLeft])
+                    .cornerRadius(90, corners: [.topLeft, .bottomLeft])
             }
 
             Button(action: { selectedTripType = .roundTrip }) {
@@ -147,11 +147,11 @@ struct TripTypeSelectorView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .background(selectedTripType == .roundTrip ? Color.white : Color.clear)
-                    .cornerRadius(20, corners: [.topRight, .bottomRight])
+                    .cornerRadius(90, corners: [.topRight, .bottomRight])
             }
         }
         .overlay(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: 90)
                 .stroke(Color.white, lineWidth: 1)
         )
     }
@@ -168,24 +168,23 @@ struct SearchCardView: View {
     let textDark: Color
 
     private let stationRepository: StationRepositoryProtocol = StationRepository()
+    private let borderGray = Color(red: 0.94, green: 0.94, blue: 0.94)
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 12) {
             ZStack(alignment: .trailing) {
-                VStack(spacing: 0) {
+                VStack(spacing: 12) {
                     LocationFieldView(
                         icon: "DepartureIcon",
                         label: "From",
                         value: viewModel.origin?.name ?? "Mumbai",
                         labelColor: labelGray,
                         textColor: textDark,
+                        borderColor: borderGray,
                         stationType: .origin,
                         stationRepository: stationRepository,
                         onSelect: { viewModel.origin = $0 }
                     )
-
-                    Divider()
-                        .padding(.leading, 50)
 
                     LocationFieldView(
                         icon: "ArrivalIcon",
@@ -193,6 +192,7 @@ struct SearchCardView: View {
                         value: viewModel.destination?.name ?? "Sydney",
                         labelColor: labelGray,
                         textColor: textDark,
+                        borderColor: borderGray,
                         stationType: .destination,
                         stationRepository: stationRepository,
                         onSelect: { viewModel.destination = $0 }
@@ -211,11 +211,8 @@ struct SearchCardView: View {
                             .frame(width: 16, height: 16)
                     }
                 }
-                .padding(.trailing, 16)
+                .padding(.trailing, 8)
             }
-
-            Divider()
-                .padding(.top, 8)
 
             HStack(spacing: 12) {
                 DateFieldView(
@@ -223,6 +220,7 @@ struct SearchCardView: View {
                     value: viewModel.departureDate.toString,
                     labelColor: labelGray,
                     textColor: textDark,
+                    borderColor: borderGray,
                     date: $viewModel.departureDate
                 )
 
@@ -230,25 +228,22 @@ struct SearchCardView: View {
                     DateFieldView(
                         label: "Return Date",
                         value: "Add",
-                        labelColor: primaryBlue,
-                        textColor: labelGray,
+                        labelColor: labelGray,
+                        textColor: textDark,
+                        borderColor: primaryBlue,
                         date: .constant(Date()),
                         hasBlueBorder: true
                     )
                 }
             }
-            .padding(.top, 16)
-
-            Divider()
-                .padding(.top, 16)
 
             TravellersFieldView(
                 passengerCount: viewModel.passengers,
                 labelColor: labelGray,
                 textColor: textDark,
+                borderColor: borderGray,
                 onUpdate: { viewModel.updatePassengers(adults: $0.adults, teens: $0.teens, children: $0.children, infants: $0.infants) }
             )
-            .padding(.top, 16)
 
             Button(action: { searchFlights() }) {
                 Text("Search Flight")
@@ -259,7 +254,7 @@ struct SearchCardView: View {
                     .background(primaryBlue)
                     .cornerRadius(10)
             }
-            .padding(.top, 20)
+            .padding(.top, 8)
         }
         .padding(20)
         .background(Color.white)
@@ -288,6 +283,7 @@ struct LocationFieldView: View {
     let value: String
     let labelColor: Color
     let textColor: Color
+    let borderColor: Color
     let stationType: StationType
     let stationRepository: StationRepositoryProtocol
     let onSelect: (Station) -> Void
@@ -314,7 +310,12 @@ struct LocationFieldView: View {
 
                 Spacer()
             }
-            .padding(.vertical, 12)
+            .padding(14)
+            .background(Color.white)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(borderColor, lineWidth: 1)
+            )
         }
         .sheet(isPresented: $isPresented) {
             StationListView(
@@ -332,6 +333,7 @@ struct DateFieldView: View {
     let value: String
     let labelColor: Color
     let textColor: Color
+    let borderColor: Color
     @Binding var date: Date
     var hasBlueBorder: Bool = false
 
@@ -344,12 +346,12 @@ struct DateFieldView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 20, height: 20)
-                    .foregroundColor(labelColor)
+                    .foregroundColor(hasBlueBorder ? borderColor : labelColor)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(label)
                         .font(.system(size: 12))
-                        .foregroundColor(labelColor)
+                        .foregroundColor(hasBlueBorder ? borderColor : labelColor)
 
                     Text(value)
                         .font(.system(size: 14, weight: .medium))
@@ -361,8 +363,8 @@ struct DateFieldView: View {
             .padding(12)
             .background(Color.white)
             .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(hasBlueBorder ? Color(red: 0, green: 0.52, blue: 1.0) : Color(white: 0.9), lineWidth: 1)
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(borderColor, lineWidth: 1)
             )
         }
         .sheet(isPresented: $isPresented) {
@@ -375,6 +377,7 @@ struct TravellersFieldView: View {
     let passengerCount: PassengerCount
     let labelColor: Color
     let textColor: Color
+    let borderColor: Color
     let onUpdate: (PassengerCount) -> Void
 
     @State private var isPresented = false
@@ -399,6 +402,12 @@ struct TravellersFieldView: View {
 
                 Spacer()
             }
+            .padding(14)
+            .background(Color.white)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(borderColor, lineWidth: 1)
+            )
         }
         .sheet(isPresented: $isPresented) {
             PassengerSelectionSheet(
