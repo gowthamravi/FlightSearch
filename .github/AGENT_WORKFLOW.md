@@ -554,14 +554,14 @@ Add these patterns to your Claude Code settings via the `/allowed-tools` command
 
 ```bash
 # Run this single command in Claude Code to add all auto-approvals:
-/allowed-tools add 'Read(path:/tmp/*)' 'Bash(curl:*)' 'Bash(mkdir:*)' 'Bash(ls:*)' 'Bash(# *)' 'Bash(echo:*)' 'Bash(cp /tmp/figma_assets/*)' 'Bash(ASSETS_PATH=*)'
+/allowed-tools add 'Read(file_path:/tmp/*)' 'Bash(curl:*)' 'Bash(mkdir:*)' 'Bash(ls:*)' 'Bash(# *)' 'Bash(echo:*)' 'Bash(cp /tmp/figma_assets/*)' 'Bash(ASSETS_PATH=*)'
 ```
 
 **Alternatively, add to `.claude/settings.json`:**
 ```json
 {
   "allowedTools": [
-    "Read(path:/tmp/*)",
+    "Read(file_path:/tmp/*)",
     "Bash(curl:*)",
     "Bash(mkdir:*)",
     "Bash(ls:*)",
