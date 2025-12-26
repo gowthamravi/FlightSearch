@@ -554,7 +554,7 @@ Add these patterns to your Claude Code settings via the `/allowed-tools` command
 
 ```bash
 # Run this single command in Claude Code to add all auto-approvals:
-/allowed-tools add 'Read(path:/tmp/*)' 'Bash(curl:*)' 'Bash(mkdir -p /tmp/*)' 'Bash(ls:*)' 'Bash(# *)' 'Bash(echo:*)'
+/allowed-tools add 'Read(path:/tmp/*)' 'Bash(curl:*)' 'Bash(mkdir:*)' 'Bash(ls:*)' 'Bash(# *)' 'Bash(echo:*)' 'Bash(cp:*)' 'Bash(ASSETS_PATH=*)'
 ```
 
 **Alternatively, add to `.claude/settings.json`:**
@@ -563,10 +563,12 @@ Add these patterns to your Claude Code settings via the `/allowed-tools` command
   "allowedTools": [
     "Read(path:/tmp/*)",
     "Bash(curl:*)",
-    "Bash(mkdir -p /tmp/*)",
+    "Bash(mkdir:*)",
     "Bash(ls:*)",
     "Bash(# *)",
-    "Bash(echo:*)"
+    "Bash(echo:*)",
+    "Bash(cp:*)",
+    "Bash(ASSETS_PATH=*)"
   ]
 }
 ```
@@ -574,10 +576,12 @@ Add these patterns to your Claude Code settings via the `/allowed-tools` command
 These settings allow:
 - Reading downloaded Figma assets from `/tmp/`
 - All curl commands (Figma API calls, asset downloads)
-- Creating directories in `/tmp/`
+- Creating directories anywhere (mkdir)
 - Listing files to verify downloads
 - Bash scripts starting with comments
 - Echo commands for status messages
+- Copying files (cp) for asset transfers
+- Scripts with ASSETS_PATH variable
 
 ### Lessons Learned - Common Mistakes
 
