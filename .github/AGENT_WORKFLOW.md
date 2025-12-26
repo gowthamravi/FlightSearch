@@ -258,28 +258,252 @@ curl -H "X-Figma-Token: $TOKEN" \
 
 ---
 
-## Phase 3: Completion & PR Generation
+## Phase 3: Manual Testing & User Approval
 
-### Step 7: Summary and Next Steps
+### Step 7: Implementation Summary & Manual Testing Request
 
 1. Provide a summary of what was implemented.
 2. List all files created or modified.
-3. **Ask the user**: *"Implementation complete! Please perform your manual testing. Once you've finished testing, would you like me to automatically run the task-completed workflow to generate a PR description?"*
-4. If the user confirms testing is complete:
-* Execute the **task-completed** workflow automatically.
-* **Fill in the PR sections**:
-* Use the JIRA ticket ID.
-* Summarize the implementation.
-* List key technical details and files changed.
-* For UI changes, ask the user to provide screenshots.
-* Provide clear testing instructions.
+3. **Ask the user**: *"Implementation complete! Please perform your manual testing to verify:*
+   - *UI matches the Figma design*
+   - *All functionality works as expected*
+   - *No regressions in existing features*
 
+   *Once you've verified everything works correctly, let me know and I'll proceed to write unit tests."*
 
-### Step 8: Present and Get Next Action
+4. **WAIT for user approval** before proceeding to unit tests.
 
-1. Show the generated PR description to the user.
-2. **Ask**: *"Here's the PR description I've generated. Would you like me to make any changes, or should I proceed to create the pull request now?"*
-3. If user confirms: Execute the **create-pr** workflow immediately.
+---
+
+## Phase 4: Unit Test Implementation
+
+### Step 8: Test Target Detection & Setup
+
+**IMPORTANT: Check for existing test infrastructure BEFORE creating anything.**
+
+#### 8.1 Detect Existing Test Target
+
+```bash
+# Check if test target exists
+xcodebuild -list -project {PROJECT_NAME}.xcodeproj | grep -i "test"
+```
+
+**If test target EXISTS:**
+- Use the existing test target name
+- Check existing test patterns and conventions
+- Add new tests following existing structure
+- DO NOT recreate or modify test target configuration
+
+**If test target does NOT exist:**
+- Create new test target using the Ruby script approach
+- Configure for `swift-testing` framework
+- Set up proper build settings
+
+#### 8.2 Detect Existing Mocks
+
+```bash
+# Search for existing mock files
+find . -name "Mock*.swift" -o -name "*Mock.swift"
+```
+
+**If mocks exist:**
+- Reuse existing mock implementations
+- Extend mocks only if new methods are needed
+- Follow existing mock patterns
+
+**If mocks don't exist:**
+- Create new mock directory: `{TestTarget}/Mocks/`
+- Create mocks for all protocols used by the ViewModel
+
+### Step 9: Analyze What to Test
+
+1. **Identify the ViewModel(s) modified/created** in this ticket
+2. **List all testable functionality:**
+   - `@Published` properties and their initial states
+   - Public methods and their behavior
+   - State transitions (loading, error, success)
+   - Validation logic
+   - Data transformations
+
+3. **Create test plan:**
+   ```markdown
+   ## Test Plan for [TicketID]
+
+   ### ViewModel: [Name]ViewModel
+
+   #### Initial State Tests
+   - [ ] Property X is nil/empty on init
+   - [ ] Property Y has default value Z
+
+   #### Method Tests: methodName()
+   - [ ] Success case - expected behavior
+   - [ ] Failure case - error handling
+   - [ ] Edge case - boundary conditions
+
+   #### State Management Tests
+   - [ ] Loading state transitions
+   - [ ] Error message handling
+   ```
+
+### Step 10: Implement Unit Tests
+
+#### 10.1 Test File Structure
+
+```
+{ProjectName}Tests/
+├── Mocks/
+│   ├── Mock{Repository}Repository.swift
+│   └── Mock{Service}Service.swift
+├── TestData.swift
+├── {Feature}ViewModelTests.swift
+└── {Model}Tests.swift
+```
+
+#### 10.2 Test Implementation Guidelines
+
+**Use `swift-testing` framework:**
+```swift
+import Testing
+@testable import {ProjectName}
+
+@Suite("{FeatureName} Tests")
+@MainActor
+struct {Feature}ViewModelTests {
+
+    @Test("Description of what is being tested")
+    func testMethodName() async {
+        // Arrange
+        let mockRepo = Mock{Repository}()
+        let viewModel = {Feature}ViewModel(repository: mockRepo)
+
+        // Act
+        await viewModel.someMethod()
+
+        // Assert
+        #expect(viewModel.property == expectedValue)
+    }
+}
+```
+
+**Test naming convention:**
+- Use descriptive test names that explain the scenario
+- Group related tests in the same `@Suite`
+- Use `@MainActor` for ViewModel tests
+
+#### 10.3 Add Tests to Xcode Project
+
+**If test target already exists:**
+```bash
+# Simply create the test files in the existing test directory
+# Xcode will automatically pick them up
+```
+
+**If test target was newly created:**
+```ruby
+# Use xcodeproj gem to add files to target
+test_target.source_build_phase.add_file_reference(file_ref)
+```
+
+### Step 11: Run and Verify Tests
+
+1. **Build tests:**
+   ```bash
+   xcodebuild -project {Project}.xcodeproj -scheme {Scheme} build-for-testing \
+     -destination 'platform=iOS Simulator,name=iPhone 17'
+   ```
+
+2. **Run tests:**
+   ```bash
+   xcodebuild test -project {Project}.xcodeproj -scheme {Scheme} \
+     -destination 'platform=iOS Simulator,name=iPhone 17'
+   ```
+
+3. **Verify all tests pass** before proceeding
+
+4. **If tests fail:**
+   - Fix the failing tests
+   - Re-run until all pass
+   - Do NOT proceed with commit until all tests pass
+
+### Step 12: Create Separate Test Commit
+
+**CRITICAL: Tests must be in a SEPARATE commit from the implementation.**
+
+```bash
+# Stage only test-related files
+git add {ProjectName}Tests/
+
+# Create dedicated test commit
+git commit -m "$(cat <<'EOF'
+[{TICKET_ID}] Add unit tests for {Feature}
+
+Tests added:
+- {ViewModel}Tests: {X} tests covering {functionality}
+- Mock implementations for {Repository/Service}
+
+Test coverage: {X} tests, all passing
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>
+EOF
+)"
+
+# Push the test commit
+git push
+```
+
+---
+
+## Phase 5: Completion & PR Generation
+
+### Step 13: Final Summary
+
+1. Provide a complete summary including:
+   - Implementation changes (from Phase 2)
+   - Test coverage (from Phase 4)
+   - Total commits in PR
+
+2. **Show commit history:**
+   ```
+   Commits in this PR:
+   1. [{TICKET_ID}] Implement {feature} - UI and functionality changes
+   2. [{TICKET_ID}] Add unit tests for {feature} - {X} tests
+   ```
+
+### Step 14: Generate PR Description
+
+1. **Ask the user**: *"Implementation and tests are complete. Would you like me to generate the PR description?"*
+
+2. If user confirms, create PR with format:
+```markdown
+## Summary
+- Implemented {feature} per Figma design
+- Added {X} unit tests for {ViewModel}
+
+## Changes
+### Implementation (Commit 1)
+- {List of implementation changes}
+
+### Tests (Commit 2)
+- {List of test files added}
+- {X} tests covering {functionality}
+
+## Test Plan
+- [x] Unit tests pass ({X} tests)
+- [ ] Manual UI verification
+- [ ] Functionality testing
+
+## Screenshots
+{User to provide}
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+```
+
+### Step 15: Create Pull Request
+
+1. **Ask**: *"Here's the PR description. Would you like me to create the pull request now?"*
+2. If user confirms: Execute `gh pr create` with the description.
 
 ---
 
