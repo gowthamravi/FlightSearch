@@ -550,24 +550,33 @@ git push
 
 ### Claude Code Settings - Auto-Approval Configuration
 
-Add these patterns to your Claude Code settings (`.claude/settings.json` or via `/allowed-tools` command) to enable fully autonomous operation:
+Add these patterns to your Claude Code settings via the `/allowed-tools` command to enable fully autonomous operation:
 
+```bash
+# Run these commands in Claude Code to add all auto-approvals:
+/allowed-tools add 'Read(path:/tmp/*)'
+/allowed-tools add 'Bash(curl -s -H "X-FIGMA-TOKEN:*)'
+/allowed-tools add 'Bash(curl -s -o /tmp/*)'
+/allowed-tools add 'Bash(mkdir -p /tmp/*)'
+```
+
+**Alternatively, add to `.claude/settings.json`:**
 ```json
 {
   "allowedTools": [
     "Read(path:/tmp/*)",
-    "Bash(curl:*)",
-    "Bash(FIGMA_TOKEN=*)",
-    "Bash(xargs curl*)"
+    "Bash(curl -s -H \"X-FIGMA-TOKEN:*)",
+    "Bash(curl -s -o /tmp/*)",
+    "Bash(mkdir -p /tmp/*)"
   ]
 }
 ```
 
 These settings allow:
 - Reading downloaded Figma assets from `/tmp/`
-- All curl commands for API calls
-- Figma API token-based commands
-- Downloading assets via xargs
+- Figma API calls with token header (for fetching designs and node info)
+- Downloading asset files to `/tmp/`
+- Creating directories in `/tmp/`
 
 ### Lessons Learned - Common Mistakes
 
