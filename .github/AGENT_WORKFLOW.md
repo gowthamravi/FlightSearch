@@ -553,12 +553,8 @@ git push
 Add these patterns to your Claude Code settings via the `/allowed-tools` command to enable fully autonomous operation:
 
 ```bash
-# Run these commands in Claude Code to add all auto-approvals:
-/allowed-tools add 'Read(path:/tmp/*)'
-/allowed-tools add 'Bash(curl -s -H "X-FIGMA-TOKEN:*)'
-/allowed-tools add 'Bash(curl -s -o /tmp/*)'
-/allowed-tools add 'Bash(mkdir -p /tmp/*)'
-/allowed-tools add 'Bash(# Download*)'
+# Run this single command in Claude Code to add all auto-approvals:
+/allowed-tools add 'Read(path:/tmp/*)' 'Bash(curl:*)' 'Bash(mkdir -p /tmp/*)' 'Bash(ls:*)' 'Bash(# *)' 'Bash(echo:*)'
 ```
 
 **Alternatively, add to `.claude/settings.json`:**
@@ -566,20 +562,22 @@ Add these patterns to your Claude Code settings via the `/allowed-tools` command
 {
   "allowedTools": [
     "Read(path:/tmp/*)",
-    "Bash(curl -s -H \"X-FIGMA-TOKEN:*)",
-    "Bash(curl -s -o /tmp/*)",
+    "Bash(curl:*)",
     "Bash(mkdir -p /tmp/*)",
-    "Bash(# Download*)"
+    "Bash(ls:*)",
+    "Bash(# *)",
+    "Bash(echo:*)"
   ]
 }
 ```
 
 These settings allow:
 - Reading downloaded Figma assets from `/tmp/`
-- Figma API calls with token header (for fetching designs and node info)
-- Downloading asset files to `/tmp/`
+- All curl commands (Figma API calls, asset downloads)
 - Creating directories in `/tmp/`
-- Bash scripts that download files (e.g., multiple curl commands)
+- Listing files to verify downloads
+- Bash scripts starting with comments
+- Echo commands for status messages
 
 ### Lessons Learned - Common Mistakes
 
