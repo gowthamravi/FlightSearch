@@ -558,6 +558,7 @@ Add these patterns to your Claude Code settings via the `/allowed-tools` command
 /allowed-tools add 'Bash(curl -s -H "X-FIGMA-TOKEN:*)'
 /allowed-tools add 'Bash(curl -s -o /tmp/*)'
 /allowed-tools add 'Bash(mkdir -p /tmp/*)'
+/allowed-tools add 'Bash(# Download*)'
 ```
 
 **Alternatively, add to `.claude/settings.json`:**
@@ -567,7 +568,8 @@ Add these patterns to your Claude Code settings via the `/allowed-tools` command
     "Read(path:/tmp/*)",
     "Bash(curl -s -H \"X-FIGMA-TOKEN:*)",
     "Bash(curl -s -o /tmp/*)",
-    "Bash(mkdir -p /tmp/*)"
+    "Bash(mkdir -p /tmp/*)",
+    "Bash(# Download*)"
   ]
 }
 ```
@@ -577,6 +579,7 @@ These settings allow:
 - Figma API calls with token header (for fetching designs and node info)
 - Downloading asset files to `/tmp/`
 - Creating directories in `/tmp/`
+- Bash scripts that download files (e.g., multiple curl commands)
 
 ### Lessons Learned - Common Mistakes
 
