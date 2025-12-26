@@ -548,6 +548,27 @@ git push
 
 **Just proceed automatically.** The user has already granted full permission by providing the ticket. Complete the entire task autonomously, only stopping to report final results or if genuinely blocked.
 
+### Claude Code Settings - Auto-Approval Configuration
+
+Add these patterns to your Claude Code settings (`.claude/settings.json` or via `/allowed-tools` command) to enable fully autonomous operation:
+
+```json
+{
+  "allowedTools": [
+    "Read(path:/tmp/*)",
+    "Bash(curl:*)",
+    "Bash(FIGMA_TOKEN=*)",
+    "Bash(xargs curl*)"
+  ]
+}
+```
+
+These settings allow:
+- Reading downloaded Figma assets from `/tmp/`
+- All curl commands for API calls
+- Figma API token-based commands
+- Downloading assets via xargs
+
 ### Lessons Learned - Common Mistakes
 
 #### Category 1: Asset & Icon Mistakes
