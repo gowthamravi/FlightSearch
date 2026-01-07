@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(file_path:/tmp/**)",
+      "Read(file_path:/private/tmp/**)",
+      "Bash(curl -s -H \"X-FIGMA-TOKEN:*)",
+      "Bash(curl -s -H \"X-Figma-Token:*)",
+      "Bash(curl -s -o /tmp/**)",
+      "Bash(curl -s -o \"/tmp/**)",
+      "Bash(mkdir -p /tmp/**)",
+      "Bash(ls -la /tmp/**)",
+      "Bash(ls /tmp/**)",
+      "Bash(cp /tmp/figma_assets/**)",
+      "Bash(cp -r /tmp/figma_assets/**)",
+      "Bash(FIGMA_TOKEN=*)",
+      "Bash(FILE_ID=*)"
+    ]
+  }
+}

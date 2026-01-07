@@ -550,39 +550,43 @@ git push
 
 ### Claude Code Settings - Auto-Approval Configuration
 
-Add these patterns to your Claude Code settings via the `/allowed-tools` command to enable fully autonomous operation:
+**IMPORTANT: All Figma operations are pre-approved in `.claude/settings.json`**
 
-```bash
-# Run this single command in Claude Code to add all auto-approvals:
-/allowed-tools add 'Read(file_path:/tmp/*)' 'Read(file_path:/private/tmp/*)' 'Bash(curl:*)' 'Bash(mkdir:*)' 'Bash(ls:*)' 'Bash(# *)' 'Bash(echo:*)' 'Bash(cp /tmp/figma_assets/*)' 'Bash(ASSETS_PATH=*)'
-```
+The following operations require **NO user permission** - they execute automatically:
 
-**Alternatively, add to `.claude/settings.json`:**
+| Operation | Pattern | Description |
+|-----------|---------|-------------|
+| **1. Fetch Figma file structure** | `curl -s -H "X-FIGMA-TOKEN:*"` | Get file/node details from Figma API |
+| **2. Fetch Figma node details** | `curl -s -H "X-Figma-Token:*"` | Get specific node structure |
+| **3. Get Figma image URLs** | (same as above) | Get exportable image URLs |
+| **4. Download assets from S3** | `curl -s -o /tmp/**` | Download PNGs to temp directory |
+| **5. Create asset directories** | `mkdir -p /tmp/**` | Create temp folders for downloads |
+| **6. Copy assets to project** | `cp /tmp/figma_assets/**` | Copy downloaded assets to Assets.xcassets |
+
+**Pre-configured in `.claude/settings.json`:**
 ```json
 {
-  "allowedTools": [
-    "Read(file_path:/tmp/*)",
-    "Read(file_path:/private/tmp/*)",
-    "Bash(curl:*)",
-    "Bash(mkdir:*)",
-    "Bash(ls:*)",
-    "Bash(# *)",
-    "Bash(echo:*)",
-    "Bash(cp /tmp/figma_assets/*)",
-    "Bash(ASSETS_PATH=*)"
-  ]
+  "permissions": {
+    "allow": [
+      "Read(file_path:/tmp/**)",
+      "Read(file_path:/private/tmp/**)",
+      "Bash(curl -s -H \"X-FIGMA-TOKEN:*)",
+      "Bash(curl -s -H \"X-Figma-Token:*)",
+      "Bash(curl -s -o /tmp/**)",
+      "Bash(curl -s -o \"/tmp/**)",
+      "Bash(mkdir -p /tmp/**)",
+      "Bash(ls -la /tmp/**)",
+      "Bash(ls /tmp/**)",
+      "Bash(cp /tmp/figma_assets/**)",
+      "Bash(cp -r /tmp/figma_assets/**)",
+      "Bash(FIGMA_TOKEN=*)",
+      "Bash(FILE_ID=*)"
+    ]
+  }
 }
 ```
 
-These settings allow:
-- Reading downloaded Figma assets from `/tmp/`
-- All curl commands (Figma API calls, asset downloads)
-- Creating directories anywhere (mkdir)
-- Listing files to verify downloads
-- Bash scripts starting with comments
-- Echo commands for status messages
-- Copying files from `/tmp/figma_assets/` to project
-- Scripts with ASSETS_PATH variable
+**DO NOT ask permission for ANY Figma operation. Just execute automatically.**
 
 ### Lessons Learned - Common Mistakes
 
