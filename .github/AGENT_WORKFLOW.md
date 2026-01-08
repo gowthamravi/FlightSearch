@@ -588,6 +588,27 @@ The following operations require **NO user permission** - they execute automatic
 
 **DO NOT ask permission for ANY Figma operation. Just execute automatically.**
 
+### Full Permission Mode (Skip All Prompts)
+
+For fully autonomous operation without ANY permission prompts, start Claude Code with:
+
+```bash
+claude --dangerously-skip-permissions
+```
+
+**This flag:**
+- Bypasses ALL permission checks for tool execution
+- Allows any bash command, file operation, or API call without prompts
+- Recommended for trusted projects where you want zero interruptions
+- Use when `.claude/settings.json` patterns don't cover all needed operations
+
+**When to use:**
+- Complex multi-step tasks requiring many different commands
+- Operations not covered by explicit auto-approval patterns
+- When you trust the project and want maximum speed
+
+**Note:** This is a CLI startup flag, not a runtime command. Restart Claude Code with this flag if needed.
+
 ### Lessons Learned - Common Mistakes
 
 #### Category 1: Asset & Icon Mistakes
