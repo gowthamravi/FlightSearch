@@ -3,17 +3,41 @@
     "allow": [
       "Read(file_path:/tmp/**)",
       "Read(file_path:/private/tmp/**)",
+
+      "Bash(curl -s -u *@*.com:* -H \"Content-Type: application/json\" *atlassian.net*)",
+      "Bash(curl -s -u *:* *atlassian.net*)",
+      "Bash(curl *atlassian.net*)",
+
       "Bash(curl -s -H \"X-FIGMA-TOKEN:*)",
       "Bash(curl -s -H \"X-Figma-Token:*)",
-      "Bash(curl -s -o /tmp/**)",
-      "Bash(curl -s -o \"/tmp/**)",
-      "Bash(mkdir -p /tmp/**)",
-      "Bash(ls -la /tmp/**)",
-      "Bash(ls /tmp/**)",
-      "Bash(cp /tmp/figma_assets/**)",
-      "Bash(cp -r /tmp/figma_assets/**)",
+      "Bash(curl *api.figma.com*)",
+      "Bash(curl *figma-alpha-api.s3*)",
+
+      "Bash(curl -s -o /tmp/*)",
+      "Bash(curl -s -o \"/tmp/*)",
+
+      "Bash(mkdir -p /tmp/*)",
+      "Bash(mkdir /tmp/*)",
+      "Bash(ls -la /tmp/*)",
+      "Bash(ls /tmp/*)",
+      "Bash(rm -rf /tmp/figma_assets/*)",
+      "Bash(rm /tmp/*)",
+      "Bash(cp /tmp/*)",
+      "Bash(cp -r /tmp/*)",
+      "Bash(mv /tmp/*)",
+
+      "Bash(gh pr *)",
+      "Bash(gh issue *)",
+      "Bash(gh repo *)",
+      "Bash(gh auth *)",
+      "Bash(gh api *)",
+
+      "Bash(git *)",
+
       "Bash(FIGMA_TOKEN=*)",
-      "Bash(FILE_ID=*)"
+      "Bash(FILE_ID=*)",
+      "Bash(JIRA_TOKEN=*)",
+      "Bash(ASSETS_PATH=*)"
     ]
   }
 }
