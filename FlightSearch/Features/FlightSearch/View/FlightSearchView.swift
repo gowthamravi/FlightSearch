@@ -21,51 +21,84 @@ struct FlightSearchView: View {
     var body: some View {
         NavigationStack(path: $router.path) {
             ZStack {
-                VStack(spacing: 0) {
-                    ScrollView {
-                        VStack(spacing: 20) {
-                            SearchCardView(viewModel: viewModel, showLoadingIndicator: $showLoadingIndicator)
-                        }
-                        .padding(.horizontal)
-                        .padding(.top, 20)
+                Color(hex: "F2F2F7")
+                    .ignoresSafeArea()
+
+                ScrollView {
+                    VStack(spacing: 0) {
+                        HeaderSection(selectedTripType: $viewModel.selectedTripType)
+
+                        SearchCard(viewModel: viewModel, showLoadingIndicator: $showLoadingIndicator)
+                            .padding(.horizontal, 20)
+                            .offset(y: -60)
+
+                        OfferSection()
+                            .padding(.horizontal, 20)
+                            .padding(.top, -40)
+
+                        AddBoardingPassButton()
+                            .padding(.horizontal, 20)
+                            .padding(.top, 16)
+                            .padding(.bottom, 32)
                     }
-                    .background(Color(UIColor.systemGroupedBackground))
                 }
 
                 if showLoadingIndicator {
+                    Color.black.opacity(0.3)
+                        .ignoresSafeArea()
                     ActivityIndicatorView(isVisible: $showLoadingIndicator, type: .default())
                         .frame(width: 40, height: 40)
-                        .foregroundColor(.blue)
+                        .foregroundColor(.white)
                 }
             }
-            .background(.white)
-            .navigationBarTitle("Flight Search", displayMode: .inline)
+            .navigationBarHidden(true)
         }
     }
 }
 
-// MARK: - Header View
-struct HeaderView: View {
+// MARK: - Header Section
+struct HeaderSection: View {
+    @Binding var selectedTripType: FlightSearchViewModel.TripType
+
     var body: some View {
-        HStack {
-            // Profile Picture
-            Image(systemName: "person.circle.fill")
-                .resizable()
-                .frame(width: 40, height: 40)
-                .foregroundColor(.white)
+        ZStack(alignment: .top) {
+            Color(hex: "0085FF")
+                .frame(height: 240)
+                .ignoresSafeArea(edges: .top)
 
-            Spacer()
+            VStack(spacing: 16) {
+                HStack {
+                    Image("ProfileImage")
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 36, height: 36)
+                        .clipShape(Circle())
+                        .overlay(Circle().stroke(Color.white, lineWidth: 1))
 
-            // Notification Bell
-            Button(action: {
-                // Notification action
-            }) {
-                Image(systemName: "bell.fill")
-                    .resizable()
-                    .frame(width: 24, height: 24)
-                    .foregroundColor(.white)
+                    Spacer()
+
+                    Button(action: {}) {
+                        ZStack(alignment: .topTrailing) {
+                            Image("NotificationIcon")
+                                .resizable()
+                                .frame(width: 24, height: 24)
+
+                            Circle()
+                                .fill(Color(hex: "F12B2B"))
+                                .frame(width: 6, height: 6)
+                                .offset(x: 2, y: -2)
+                        }
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 50)
+
+                TripTypeSelector(selectedTripType: $selectedTripType)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
             }
         }
+        .frame(height: 200)
     }
 }
 
@@ -75,151 +108,101 @@ struct TripTypeSelector: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            // One Way Button
-            Button(action: {
-                selectedTripType = .oneWay
-            }) {
+            Button(action: { selectedTripType = .oneWay }) {
                 Text("One Way")
                     .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(selectedTripType == .oneWay ? .blue : .white)
+                    .foregroundColor(selectedTripType == .oneWay ? Color(hex: "0085FF") : Color(hex: "06101A"))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
+                    .padding(.vertical, 10)
                     .background(selectedTripType == .oneWay ? Color.white : Color.clear)
-                    .cornerRadius(20, corners: [.topLeft, .bottomLeft])
+                    .cornerRadius(90)
             }
 
-            // Round Trip Button
-            Button(action: {
-                selectedTripType = .roundTrip
-            }) {
+            Button(action: { selectedTripType = .roundTrip }) {
                 Text("Round Trip")
                     .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(selectedTripType == .roundTrip ? .blue : .white)
+                    .foregroundColor(selectedTripType == .roundTrip ? Color(hex: "0085FF") : Color(hex: "06101A"))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
+                    .padding(.vertical, 10)
                     .background(selectedTripType == .roundTrip ? Color.white : Color.clear)
-                    .cornerRadius(20, corners: [.topRight, .bottomRight])
+                    .cornerRadius(90)
             }
         }
-        .background(Color.clear)
-        .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .stroke(Color.white, lineWidth: 1)
-        )
+        .padding(2)
+        .background(Color.white.opacity(0.3))
+        .cornerRadius(90)
     }
 }
 
-// MARK: - Search Card View
-struct SearchCardView: View {
+// MARK: - Search Card
+struct SearchCard: View {
     @ObservedObject var viewModel: FlightSearchViewModel
     @Binding var showLoadingIndicator: Bool
-    @State private var isPresented: Bool = false
+    @State private var isFlightsPresented: Bool = false
     @State private var isErrorPresented: Bool = false
 
-    private let stationRepository: StationRepositoryProtocol
-
-    init(viewModel: FlightSearchViewModel, showLoadingIndicator: Binding<Bool>) {
-        self.viewModel = viewModel
-        self._showLoadingIndicator = showLoadingIndicator
-        self.stationRepository = StationRepository()
-    }
+    private let stationRepository: StationRepositoryProtocol = StationRepository()
 
     var body: some View {
-        VStack(spacing: 16) {
-            // From/To Section with Swap Button
-            HStack(alignment: .top, spacing: 12) {
-                VStack(alignment: .leading, spacing: 12) {
-                    // From Station
-                    StationRowView(
-                        icon: "",
-                        label: "From",
-                        stationName: viewModel.origin?.name ?? "Mumbai",
-                        stationType: .origin,
-                        stationRepository: stationRepository,
-                        onSelect: { station in
-                            viewModel.origin = station
-                        }
-                    )
+        VStack(spacing: 0) {
+            VStack(spacing: 12) {
+                ZStack(alignment: .trailing) {
+                    VStack(spacing: 12) {
+                        FromToField(
+                            iconName: "DepartureIcon",
+                            label: "From",
+                            value: viewModel.origin?.name ?? "Mumbai",
+                            stationType: .origin,
+                            stationRepository: stationRepository,
+                            onSelect: { viewModel.origin = $0 }
+                        )
 
-                    Divider()
+                        FromToField(
+                            iconName: "ArrivalIcon",
+                            label: "To",
+                            value: viewModel.destination?.name ?? "Sydney",
+                            stationType: .destination,
+                            stationRepository: stationRepository,
+                            onSelect: { viewModel.destination = $0 }
+                        )
+                    }
 
-                    // To Station
-                    StationRowView(
-                        icon: "",
-                        label: "To",
-                        stationName: viewModel.destination?.name ?? "Sydney",
-                        stationType: .destination,
-                        stationRepository: stationRepository,
-                        onSelect: { station in
-                            viewModel.destination = station
-                        }
-                    )
+                    SwapButton(action: { viewModel.swapStations() })
+                        .padding(.trailing, 12)
                 }
 
-                // Swap Button
-                Button(action: {
-                    viewModel.swapStations()
-                }) {
-                    Image(systemName: "arrow.up.arrow.down.circle.fill")
-                        .resizable()
-                        .frame(width: 32, height: 32)
-                        .foregroundColor(.blue)
-                        .background(Color.white)
-                        .clipShape(Circle())
+                HStack(spacing: 14) {
+                    DateField(
+                        label: "Departure",
+                        value: viewModel.departureDate.toString,
+                        date: $viewModel.departureDate,
+                        hasBlueBorder: false
+                    )
+
+                    ReturnDateField()
                 }
-                .padding(.top, 20)
-            }
 
-            Divider()
-
-            // Date Section
-            HStack(spacing: 12) {
-                // Depart Date
-                DateRowView(
-                    label: "Depart",
-                    date: $viewModel.departureDate
+                TravellersField(
+                    passengerCount: viewModel.passengers,
+                    onUpdate: { passengers in
+                        viewModel.updatePassengers(
+                            adults: passengers.adults,
+                            teens: passengers.teens,
+                            children: passengers.children,
+                            infants: passengers.infants
+                        )
+                    }
                 )
 
-                if viewModel.selectedTripType == .roundTrip {
-                    // Return Date
-                    DateRowView(
-                        label: "Return Date",
-                        date: .constant(Date())
-                    )
-                }
+                SearchFlightButton(action: searchFlights)
             }
-
-            Divider()
-
-            // Passenger Section
-            PassengerRowView(
-                passengerCount: viewModel.passengers,
-                onUpdate: { passengers in
-                    viewModel.updatePassengers(
-                        adults: passengers.adults,
-                        teens: passengers.teens,
-                        children: passengers.children,
-                        infants: passengers.infants
-                    )
-                }
-            )
-
-            // Search Flight Button
-            Button(action: {
-                searchFlights()
-            }) {
-                Text("Search Flight")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Color.blue)
-                    .cornerRadius(8)
-            }
+            .padding(20)
         }
-        .padding(16)
-        .sheet(isPresented: $isPresented) {
-            FlightsListView(flights: viewModel.flights, isPresented: $isPresented)
+        .background(Color.white)
+        .cornerRadius(10)
+        .shadow(color: Color.black.opacity(0.08), radius: 10, x: 0, y: 4)
+        .sheet(isPresented: $isFlightsPresented) {
+            FlightsListView(flights: viewModel.flights, isPresented: $isFlightsPresented)
         }
         .sheet(isPresented: $isErrorPresented) {
             ContentUnAvailableCustomView(isPresented: $isErrorPresented)
@@ -231,7 +214,7 @@ struct SearchCardView: View {
             do {
                 showLoadingIndicator = true
                 try await viewModel.searchFlights()
-                isPresented = true
+                isFlightsPresented = true
                 showLoadingIndicator = false
             } catch {
                 showLoadingIndicator = false
@@ -241,22 +224,42 @@ struct SearchCardView: View {
     }
 }
 
-// MARK: - Station Row View
-struct StationRowView: View {
-    let icon: String
+// MARK: - From/To Field
+struct FromToField: View {
+    let iconName: String
     let label: String
-    let stationName: String
+    let value: String
     let stationType: StationType
     let stationRepository: StationRepositoryProtocol
     let onSelect: (Station) -> Void
     @State private var isPresented: Bool = false
 
     var body: some View {
-        Button(action: {
-            isPresented = true
-        }) {
-            Text(stationName)
-            .customBoarderStyle()
+        Button(action: { isPresented = true }) {
+            HStack(spacing: 12) {
+                Image(iconName)
+                    .resizable()
+                    .frame(width: 24, height: 24)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(label)
+                        .font(.system(size: 12))
+                        .foregroundColor(Color(hex: "737373"))
+                    Text(value)
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(Color(hex: "06101A"))
+                }
+
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(Color.white)
+            .cornerRadius(10)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(Color(hex: "EFEFEF"), lineWidth: 1)
+            )
         }
         .sheet(isPresented: $isPresented) {
             StationListView(
@@ -269,43 +272,121 @@ struct StationRowView: View {
     }
 }
 
+// MARK: - Swap Button
+struct SwapButton: View {
+    let action: () -> Void
 
-// MARK: - Date Row View
-struct DateRowView: View {
-    let label: String
-    @Binding var date: Date
-    @State private var isPresented: Bool = false
-    
     var body: some View {
-        Button(action: {
-            isPresented = true
-        }) {
-            Text("\(label): \(date.toString)")
-                .customBoarderStyle()
-                .padding(.vertical, 8)
-                .cornerRadius(8)
-        }
-        .sheet(isPresented: $isPresented) {
-            SelectDateView(selectedDate: $date, isPresented: $isPresented)
-                .navigationBarBackButtonHidden(true)
+        Button(action: action) {
+            ZStack {
+                Circle()
+                    .fill(Color(hex: "0085FF"))
+                    .frame(width: 40, height: 40)
+
+                Image("SwapIcon")
+                    .resizable()
+                    .frame(width: 16, height: 16)
+            }
         }
     }
 }
 
-// MARK: - Passenger Row View
-struct PassengerRowView: View {
+// MARK: - Date Field
+struct DateField: View {
+    let label: String
+    let value: String
+    @Binding var date: Date
+    let hasBlueBorder: Bool
+    @State private var isPresented: Bool = false
+
+    var body: some View {
+        Button(action: { isPresented = true }) {
+            HStack(spacing: 12) {
+                Image("ArrivalIcon")
+                    .resizable()
+                    .frame(width: 24, height: 24)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(label)
+                        .font(.system(size: 12))
+                        .foregroundColor(Color(hex: "737373"))
+                    Text(value)
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(Color(hex: "06101A"))
+                }
+
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(Color.white)
+            .cornerRadius(10)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(hasBlueBorder ? Color(hex: "0085FF") : Color(hex: "EFEFEF"), lineWidth: 1)
+            )
+        }
+        .sheet(isPresented: $isPresented) {
+            SelectDateView(selectedDate: $date, isPresented: $isPresented)
+        }
+    }
+}
+
+// MARK: - Return Date Field
+struct ReturnDateField: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Add")
+                .font(.system(size: 12))
+                .foregroundColor(Color(hex: "737373"))
+            Text("Return Date")
+                .font(.system(size: 14, weight: .medium))
+                .foregroundColor(Color(hex: "06101A"))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(Color.white)
+        .cornerRadius(10)
+        .overlay(
+            RoundedRectangle(cornerRadius: 10)
+                .stroke(Color(hex: "0085FF"), lineWidth: 1)
+        )
+    }
+}
+
+// MARK: - Travellers Field
+struct TravellersField: View {
     let passengerCount: PassengerCount
     let onUpdate: (PassengerCount) -> Void
     @State private var isPresented: Bool = false
 
     var body: some View {
-        Button(action: {
-            isPresented = true
-        }) {
+        Button(action: { isPresented = true }) {
             HStack(spacing: 12) {
-                Text("Passengers: \(passengerText())")
-                    .customBoarderStyle()
+                Image("TravellersIcon")
+                    .resizable()
+                    .frame(width: 24, height: 24)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Travellers")
+                        .font(.system(size: 12))
+                        .foregroundColor(Color(hex: "737373"))
+                    Text(passengerText())
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(Color(hex: "06101A"))
+                }
+
+                Spacer()
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(Color.white)
+            .cornerRadius(10)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(Color(hex: "EFEFEF"), lineWidth: 1)
+            )
         }
         .sheet(isPresented: $isPresented) {
             PassengerSelectionSheet(
@@ -325,6 +406,69 @@ struct PassengerRowView: View {
     }
 }
 
+// MARK: - Search Flight Button
+struct SearchFlightButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text("Search Flight")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundColor(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(Color(hex: "0085FF"))
+                .cornerRadius(10)
+        }
+    }
+}
+
+// MARK: - Offer Section
+struct OfferSection: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Offer Zone")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundColor(Color(hex: "06101A"))
+
+            Image("OfferBanner")
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .frame(height: 134)
+                .cornerRadius(10)
+                .clipped()
+        }
+    }
+}
+
+// MARK: - Add Boarding Pass Button
+struct AddBoardingPassButton: View {
+    var body: some View {
+        Button(action: {}) {
+            HStack {
+                Text("ADD BOARDING PASS")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(Color(hex: "0085FF"))
+
+                Spacer()
+
+                Image("AddIcon")
+                    .resizable()
+                    .frame(width: 24, height: 24)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .background(Color.white)
+            .cornerRadius(70)
+            .overlay(
+                RoundedRectangle(cornerRadius: 70)
+                    .stroke(Color(hex: "0085FF"), lineWidth: 1)
+            )
+        }
+    }
+}
+
+// MARK: - Passenger Selection Sheet
 struct PassengerSelectionSheet: View {
     @Binding var isPresented: Bool
     let passengerCount: PassengerCount
@@ -336,7 +480,6 @@ struct PassengerSelectionSheet: View {
         self._isPresented = isPresented
         self.passengerCount = passengerCount
         self.onUpdate = onUpdate
-        // Convert PassengerCount to tuple format
         self._passengerTuple = State(initialValue: (
             adult: passengerCount.adults,
             teen: passengerCount.teens,
@@ -352,7 +495,6 @@ struct PassengerSelectionSheet: View {
                 get: { passengerTuple },
                 set: { newValue in
                     passengerTuple = newValue
-                    // Convert tuple back to PassengerCount when user updates
                     let updatedCount = PassengerCount(
                         adults: newValue.adult,
                         teens: newValue.teen,
@@ -394,59 +536,30 @@ struct SelectDateView: View {
     }
 }
 
-// MARK: - Offer Zone View
-struct OfferZoneView: View {
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Offer Zone")
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundColor(.black)
-
-            // Offer Banner
-            ZStack {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(
-                        LinearGradient(
-                            gradient: Gradient(colors: [Color.blue.opacity(0.6), Color.cyan.opacity(0.4)]),
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .frame(height: 150)
-
-                VStack {
-                    Text("Special Offers")
-                        .font(.system(size: 20, weight: .bold))
-                        .foregroundColor(.white)
-                    Text("Save up to 50% on flights")
-                        .font(.system(size: 14))
-                        .foregroundColor(.white.opacity(0.9))
-                }
-            }
-
-            // Add Boarding Pass Button
-            Button(action: {
-                // Add boarding pass action
-            }) {
-                HStack {
-                    Text("ADD BOARDING PASS")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(.blue)
-
-                    Spacer()
-
-                    Image(systemName: "plus.circle.fill")
-                        .foregroundColor(.blue)
-                }
-                .padding()
-                .background(Color.white)
-                .cornerRadius(8)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(Color.blue, lineWidth: 1)
-                )
-            }
+// MARK: - Color Extension
+extension Color {
+    init(hex: String) {
+        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+        var int: UInt64 = 0
+        Scanner(string: hex).scanHexInt64(&int)
+        let a, r, g, b: UInt64
+        switch hex.count {
+        case 3:
+            (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
+        case 6:
+            (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
+        case 8:
+            (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
+        default:
+            (a, r, g, b) = (255, 0, 0, 0)
         }
+        self.init(
+            .sRGB,
+            red: Double(r) / 255,
+            green: Double(g) / 255,
+            blue: Double(b) / 255,
+            opacity: Double(a) / 255
+        )
     }
 }
 
