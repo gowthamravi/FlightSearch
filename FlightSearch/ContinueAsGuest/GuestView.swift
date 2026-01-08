@@ -25,20 +25,73 @@ struct GuestView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 30) {
-                Spacer()
-                    .frame(height: 30)
-                Text("Flightly")
-                    .font(.custom("Avenir-HeavyOblique", size: 30))
-                    .foregroundColor(Color(red: 238/255, green: 119/255, blue: 70/255))
-                Spacer()
-                    .frame(height: 100)
-                Image("banner")
-                Spacer()
-                Button("Continue") {
-                    isPresented.toggle()
+            ZStack {
+                Image("OnboardingBG")
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .ignoresSafeArea()
+
+                VStack(spacing: 0) {
+                    HStack {
+                        Image("PlaneIcon")
+                            .resizable()
+                            .frame(width: 34, height: 34)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 60)
+
+                    Spacer()
+
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("Let's start a\ntrip with us")
+                            .font(.system(size: 32, weight: .bold))
+                            .foregroundColor(.white)
+                            .lineSpacing(4)
+
+                        Text("The application will help you find the best flight tickets to various destinations in just an app!")
+                            .font(.system(size: 14))
+                            .foregroundColor(.white)
+                            .opacity(0.9)
+                            .lineSpacing(2)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+
+                    Spacer()
+                        .frame(height: 40)
+
+                    Button(action: {
+                        isPresented.toggle()
+                    }) {
+                        Text("Get Started")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .background(Color(red: 0, green: 133/255, blue: 1))
+                            .cornerRadius(70)
+                    }
+                    .padding(.horizontal, 20)
+
+                    Spacer()
+                        .frame(height: 24)
+
+                    HStack(spacing: 8) {
+                        Circle()
+                            .fill(Color.white)
+                            .frame(width: 8, height: 8)
+                        Circle()
+                            .fill(Color.white.opacity(0.5))
+                            .frame(width: 8, height: 8)
+                        Circle()
+                            .fill(Color.white.opacity(0.5))
+                            .frame(width: 8, height: 8)
+                    }
+
+                    Spacer()
+                        .frame(height: 50)
                 }
-                .buttonStyle(FlightlyButton())
             }
             .navigationDestination(isPresented: $isPresented) {
                 MainView(viewModel: viewModel)
@@ -51,4 +104,3 @@ struct GuestView: View {
 #Preview {
     GuestView()
 }
-
