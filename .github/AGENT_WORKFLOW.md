@@ -559,6 +559,7 @@ The following operations require **NO user permission** - they execute automatic
 | **Project Files** | `Read/Edit/Write(file_path:/Users/.../FlightSearch/**)` | All file operations in project |
 | **Xcode Build** | `Bash(xcodebuild:*)` | Build, test, clean commands |
 | **Figma API** | `Bash(curl:*)` | All curl commands including Figma |
+| **JIRA API** | `Bash(JIRA_EMAIL=... JIRA_TOKEN=... curl:*)` | All JIRA API operations |
 | **Git Operations** | `Bash(git:*)` | All git commands |
 | **GitHub CLI** | `Bash(gh pr/issue/repo/auth/api:*)` | All GitHub operations |
 | **Temp Files** | `Read/Bash(/tmp/**)` | Temp directory operations |
