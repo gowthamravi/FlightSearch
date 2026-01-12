@@ -30,7 +30,7 @@ struct GuestView: View {
                     .frame(height: 30)
                 Text("Flightly")
                     .font(.custom("Avenir-HeavyOblique", size: 30))
-                    .foregroundColor(Color(red: 238/255, green: 119/255, blue: 70/255))
+                    .foregroundColor(Color(red: 0/255, green: 133/255, blue: 255/255))
                 Spacer()
                     .frame(height: 100)
                 Image("banner")
