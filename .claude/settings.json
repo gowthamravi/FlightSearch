@@ -18,6 +18,8 @@
 
       "Bash(mkdir -p /tmp/**)",
       "Bash(mkdir /tmp/**)",
+      "Bash(mkdir -p /tmp/figma_assets)",
+      "Bash(mkdir /tmp/figma_assets)",
       "Bash(ls -la /tmp/**)",
       "Bash(ls /tmp/**)",
       "Bash(rm -rf /tmp/**)",
@@ -40,7 +42,10 @@
       "Bash(FIGMA_TOKEN=:*)",
       "Bash(FILE_ID=:*)",
       "Bash(JIRA_TOKEN=:*)",
-      "Bash(ASSETS_PATH=:*)"
+      "Bash(ASSETS_PATH=:*)",
+
+      "Bash(FIGMA_TOKEN=\"figd_uyJMY9grkbzDDlIqtamhdrzYnT7noF7IVZolxqoU\":*)",
+      "Bash(FILE_ID=\"vtuWxsGRR8uEMrf3i2EyNQ\":*)"
     ]
   }
 }
