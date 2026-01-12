@@ -1,6 +1,13 @@
 {
   "permissions": {
     "allow": [
+      "Read(file_path:/Users/Gowtham_Ravikumar/Documents/Claude/FlightSearch/**)",
+      "Edit(file_path:/Users/Gowtham_Ravikumar/Documents/Claude/FlightSearch/**)",
+      "Write(file_path:/Users/Gowtham_Ravikumar/Documents/Claude/FlightSearch/**)",
+      "Bash(cd /Users/Gowtham_Ravikumar/Documents/Claude/FlightSearch:*)",
+      "Bash(xcodebuild -project /Users/Gowtham_Ravikumar/Documents/Claude/FlightSearch:*)",
+      "Bash(xcodebuild:*)",
+
       "Read(file_path:/tmp/**)",
       "Read(file_path:/private/tmp/**)",
 

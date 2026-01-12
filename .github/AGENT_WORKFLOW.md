@@ -550,43 +550,41 @@ git push
 
 ### Claude Code Settings - Auto-Approval Configuration
 
-**IMPORTANT: All Figma operations are pre-approved in `.claude/settings.json`**
+**IMPORTANT: All project operations are pre-approved in `.claude/settings.json`**
 
 The following operations require **NO user permission** - they execute automatically:
 
-| Operation | Pattern | Description |
-|-----------|---------|-------------|
-| **1. Fetch Figma file structure** | `curl -s -H "X-FIGMA-TOKEN:*"` | Get file/node details from Figma API |
-| **2. Fetch Figma node details** | `curl -s -H "X-Figma-Token:*"` | Get specific node structure |
-| **3. Get Figma image URLs** | (same as above) | Get exportable image URLs |
-| **4. Download assets from S3** | `curl -s -o /tmp/**` | Download PNGs to temp directory |
-| **5. Create asset directories** | `mkdir -p /tmp/**` | Create temp folders for downloads |
-| **6. Copy assets to project** | `cp /tmp/figma_assets/**` | Copy downloaded assets to Assets.xcassets |
+| Category | Pattern | Description |
+|----------|---------|-------------|
+| **Project Files** | `Read/Edit/Write(file_path:/Users/.../FlightSearch/**)` | All file operations in project |
+| **Xcode Build** | `Bash(xcodebuild:*)` | Build, test, clean commands |
+| **Figma API** | `Bash(curl:*)` | All curl commands including Figma |
+| **Git Operations** | `Bash(git:*)` | All git commands |
+| **GitHub CLI** | `Bash(gh pr/issue/repo/auth/api:*)` | All GitHub operations |
+| **Temp Files** | `Read/Bash(/tmp/**)` | Temp directory operations |
 
 **Pre-configured in `.claude/settings.json`:**
 ```json
 {
   "permissions": {
     "allow": [
+      "Read(file_path:/Users/Gowtham_Ravikumar/Documents/Claude/FlightSearch/**)",
+      "Edit(file_path:/Users/Gowtham_Ravikumar/Documents/Claude/FlightSearch/**)",
+      "Write(file_path:/Users/Gowtham_Ravikumar/Documents/Claude/FlightSearch/**)",
+      "Bash(xcodebuild:*)",
+      "Bash(curl:*)",
+      "Bash(git:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh issue:*)",
       "Read(file_path:/tmp/**)",
-      "Read(file_path:/private/tmp/**)",
-      "Bash(curl -s -H \"X-FIGMA-TOKEN:*)",
-      "Bash(curl -s -H \"X-Figma-Token:*)",
-      "Bash(curl -s -o /tmp/**)",
-      "Bash(curl -s -o \"/tmp/**)",
-      "Bash(mkdir -p /tmp/**)",
-      "Bash(ls -la /tmp/**)",
-      "Bash(ls /tmp/**)",
-      "Bash(cp /tmp/figma_assets/**)",
-      "Bash(cp -r /tmp/figma_assets/**)",
-      "Bash(FIGMA_TOKEN=*)",
-      "Bash(FILE_ID=*)"
+      "Bash(mkdir -p /tmp/*)",
+      "Bash(cp /tmp/*)"
     ]
   }
 }
 ```
 
-**DO NOT ask permission for ANY Figma operation. Just execute automatically.**
+**DO NOT ask permission for ANY operation within the project. Just execute automatically.**
 
 ### Full Permission Mode (Skip All Prompts)
 
