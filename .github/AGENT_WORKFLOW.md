@@ -505,6 +505,91 @@ git push
 1. **Ask**: *"Here's the PR description. Would you like me to create the pull request now?"*
 2. If user confirms: Execute `gh pr create` with the description.
 
+### Step 16: Add QA Test Plan to JIRA Ticket
+
+**CRITICAL: After PR creation, ALWAYS add a QA test plan comment to the JIRA ticket.**
+
+1. **Generate QA Test Plan** based on the implementation:
+   - Pre-requisites (branch name, build instructions)
+   - Visual verification checklist (UI elements to verify)
+   - Functional testing checklist (features to test)
+   - Regression testing checklist (existing features to verify)
+   - Expected results
+
+2. **Post comment to JIRA** using the API:
+
+```bash
+curl -s -u "$JIRA_EMAIL:$JIRA_TOKEN" \
+  -X POST \
+  -H "Content-Type: application/json" \
+  --data '{
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "heading",
+          "attrs": {"level": 2},
+          "content": [{"type": "text", "text": "🧪 QA Test Plan"}]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {"type": "text", "text": "PR: "},
+            {"type": "inlineCard", "attrs": {"url": "{PR_URL}"}}
+          ]
+        },
+        ... // Full test plan structure
+      ]
+    }
+  }' \
+  "https://gowthamr3.atlassian.net/rest/api/3/issue/{TICKET_ID}/comment"
+```
+
+3. **QA Test Plan Template Structure:**
+
+```markdown
+## 🧪 QA Test Plan
+
+**PR:** [Link to PR]
+
+### Pre-requisites
+- Pull the branch: {branch_name}
+- Build and run on iOS Simulator (iPhone 15 or later)
+
+### Test Cases
+
+#### 1. Visual Verification
+- [ ] Verify {component} appears correctly
+- [ ] Verify colors match design (#HEXCODE)
+- [ ] Verify icons/images display properly
+- [ ] Verify layout matches Figma design
+[... list ALL visual elements to verify]
+
+#### 2. Functional Testing
+- [ ] Tap {element} - verify {expected behavior}
+- [ ] Enter data in {field} - verify {validation/behavior}
+- [ ] Trigger {action} - verify {result}
+[... list ALL interactive features to test]
+
+#### 3. Regression Testing
+- [ ] Navigate to {other screens} - verify no crashes
+- [ ] Existing functionality still works
+- [ ] No visual regressions in unchanged areas
+
+### Expected Result
+All checkboxes above should pass. UI should match the Figma design linked in the ticket.
+```
+
+4. **Automatic Generation Guidelines:**
+   - Extract test cases from the implementation changes
+   - Include ALL new UI elements in visual verification
+   - Include ALL new interactions in functional testing
+   - Include navigation to related screens in regression testing
+   - Reference specific hex colors, dimensions from the implementation
+
+5. **Do NOT ask permission** - automatically post the QA comment after PR creation.
+
 ---
 
 ## Important Notes:
