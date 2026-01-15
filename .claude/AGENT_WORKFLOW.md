@@ -4,6 +4,8 @@
 
 ### Step 1: Ticket Analysis and MVVM Context Discovery
 
+**📚 Reference:** Review [core-data.md](references/core-data.md) if task involves data persistence.
+
 1. **Analyze Ticket Requirements**:
 * Extract core requirements from the JIRA ticket ID provided in the `/start-ticket` command.
 * Identify if the task requires a new **View**, modifications to an existing **ViewModel**, or updates to the **Model/Service** layer.
@@ -159,6 +161,8 @@ curl -H "X-Figma-Token: $TOKEN" \
 
 ### Step 3: Create Implementation Plan
 
+**📚 Reference:** Review [glossary.md](references/glossary.md) for terminology and [migration.md](references/migration.md) for legacy pattern considerations.
+
 1. Based on the ticket analysis and any Figma details provided, create a detailed implementation plan using the **Todowrite** tool.
 2. Break down the task into specific, actionable steps including:
 * Files that need to be created or modified.
@@ -175,6 +179,19 @@ curl -H "X-Figma-Token: $TOKEN" \
 ## Phase 2: Execution
 
 ### Step 4: Implementation
+
+**📚 Implementation References - Consult these guides while coding:**
+
+| Topic | Guide | When to Use |
+|-------|-------|-------------|
+| **Concurrency** | [async-await-basics.md](references/async-await-basics.md) | Any async operations, API calls |
+| **Actors** | [actors.md](references/actors.md) | Shared mutable state management |
+| **Sendable** | [sendable.md](references/sendable.md) | Passing data across concurrency boundaries |
+| **Tasks** | [tasks.md](references/tasks.md) | Creating/managing async tasks |
+| **Threading** | [threading.md](references/threading.md) | Main actor, thread safety |
+| **Memory** | [memory-management.md](references/memory-management.md) | Closures, retain cycles, weak/unowned |
+| **Performance** | [performance.md](references/performance.md) | Optimization, profiling |
+| **Code Style** | [linting.md](references/linting.md) | Code conventions, formatting |
 
 1. Once the plan is approved, walk through each todo item systematically.
 2. **Write Code following project guidelines**:
@@ -204,6 +221,8 @@ curl -H "X-Figma-Token: $TOKEN" \
 5. Mark each todo as completed as you finish it.
 
 ### Step 5: Verify Build and Tests
+
+**📚 Reference:** Review [performance.md](references/performance.md) if build reveals performance warnings.
 
 1. Build the project.
 2. Run the unit tests.
@@ -277,6 +296,8 @@ curl -H "X-Figma-Token: $TOKEN" \
 
 ## Phase 4: Unit Test Implementation
 
+**📚 Reference:** Review [testing.md](references/testing.md) for comprehensive testing patterns and best practices.
+
 ### Step 8: Test Target Detection & Setup
 
 **IMPORTANT: Check for existing test infrastructure BEFORE creating anything.**
@@ -346,6 +367,11 @@ find . -name "Mock*.swift" -o -name "*Mock.swift"
    ```
 
 ### Step 10: Implement Unit Tests
+
+**📚 References for Testing Async Code:**
+- [testing.md](references/testing.md) - Test patterns, mocking, assertions
+- [async-sequences.md](references/async-sequences.md) - Testing AsyncSequence
+- [tasks.md](references/tasks.md) - Testing Task-based code
 
 #### 10.1 Test File Structure
 
