@@ -9,17 +9,17 @@ import SwiftUI
 import ServiceHandler
 
 struct MainView: View {
-    @StateObject private var viewModel: FlightSearchViewModel
-    @StateObject private var router = Router.shared
+    @State private var viewModel: FlightSearchViewModel
+    @State private var router = Router.shared
 
     init(viewModel: FlightSearchViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel)
+        _viewModel = State(initialValue: viewModel)
     }
 
     var body: some View {
         TabView {
             FlightSearchView(viewModel: viewModel)
-                .environmentObject(router)
+                .environment(router)
                 .tabItem {
                     Label(
                         title: {  },

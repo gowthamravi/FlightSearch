@@ -6,32 +6,33 @@
 //
 
 import Foundation
-import Combine
 
 @MainActor
-final class StationSelectionViewModel: ObservableObject {
-    @Published var searchQuery: String = ""
-    @Published var filteredStations: [Station] = []
-    @Published var isLoading: Bool = false
+@Observable
+final class StationSelectionViewModel {
+    var searchQuery: String = "" {
+        didSet {
+            debounceSearch()
+        }
+    }
+    var filteredStations: [Station] = []
+    var isLoading: Bool = false
 
     private let stationRepository: StationRepositoryProtocol
-    private var cancellables = Set<AnyCancellable>()
     private var stationsLoaded: Bool = false
+    private var searchTask: Task<Void, Never>?
 
     init(stationRepository: StationRepositoryProtocol) {
         self.stationRepository = stationRepository
-        setupSearchObserver()
     }
 
-    private func setupSearchObserver() {
-        $searchQuery
-            .debounce(for: .milliseconds(300), scheduler: RunLoop.main)
-            .sink { [weak self] query in
-                Task { @MainActor in
-                    await self?.filterStations(query: query)
-                }
-            }
-            .store(in: &cancellables)
+    private func debounceSearch() {
+        searchTask?.cancel()
+        searchTask = Task {
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            await filterStations(query: searchQuery)
+        }
     }
 
     private func ensureStationsLoaded() async {

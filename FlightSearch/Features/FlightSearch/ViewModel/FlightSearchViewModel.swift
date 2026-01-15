@@ -6,18 +6,18 @@
 //
 
 import Foundation
-import Combine
 
 @MainActor
-final class FlightSearchViewModel: ObservableObject {
-    @Published var origin: Station?
-    @Published var destination: Station?
-    @Published var departureDate: Date = Date()
-    @Published var passengers: PassengerCount = PassengerCount()
-    @Published var flights: [Flights] = []
-    @Published var isLoading: Bool = false
-    @Published var errorMessage: String?
-    @Published var selectedTripType: TripType = .oneWay
+@Observable
+final class FlightSearchViewModel {
+    var origin: Station?
+    var destination: Station?
+    var departureDate: Date = Date()
+    var passengers: PassengerCount = PassengerCount()
+    var flights: [Flights] = []
+    var isLoading: Bool = false
+    var errorMessage: String?
+    var selectedTripType: TripType = .oneWay
 
     enum TripType {
         case oneWay

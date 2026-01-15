@@ -8,11 +8,12 @@
 import Foundation
 
 @MainActor
-final class PassengerSelectionViewModel: ObservableObject {
-    @Published var adults: Int = 1
-    @Published var teens: Int = 0
-    @Published var children: Int = 0
-    @Published var infants: Int = 0
+@Observable
+final class PassengerSelectionViewModel {
+    var adults: Int = 1
+    var teens: Int = 0
+    var children: Int = 0
+    var infants: Int = 0
 
     var totalPassengers: Int {
         adults + teens + children + infants

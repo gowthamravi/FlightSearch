@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct StationListView: View {
-    @StateObject private var viewModel: StationSelectionViewModel
+    @State private var viewModel: StationSelectionViewModel
     @Binding var isPresented: Bool
     let stationType: StationType
     let onSelect: (Station) -> Void
@@ -19,7 +19,7 @@ struct StationListView: View {
         stationType: StationType,
         onSelect: @escaping (Station) -> Void
     ) {
-        _viewModel = StateObject(wrappedValue: StationSelectionViewModel(stationRepository: stationRepository))
+        _viewModel = State(initialValue: StationSelectionViewModel(stationRepository: stationRepository))
         _isPresented = isPresented
         self.stationType = stationType
         self.onSelect = onSelect

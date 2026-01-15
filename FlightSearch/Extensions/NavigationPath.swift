@@ -9,8 +9,9 @@ import Foundation
 import SwiftUI
 
 @MainActor
-class Router: ObservableObject {
-    @Published var path = NavigationPath()
+@Observable
+final class Router {
+    var path = NavigationPath()
     static let shared: Router = Router()
 
     func show<V>(_ viewType: V.Type) where V: View {

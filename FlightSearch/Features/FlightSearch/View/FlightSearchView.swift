@@ -10,15 +10,16 @@ import ServiceHandler
 import ActivityIndicatorView
 
 struct FlightSearchView: View {
-    @StateObject private var viewModel: FlightSearchViewModel
-    @EnvironmentObject private var router: Router
+    @State private var viewModel: FlightSearchViewModel
+    @Environment(Router.self) private var router
     @State private var showLoadingIndicator: Bool = false
 
     init(viewModel: FlightSearchViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel)
+        _viewModel = State(initialValue: viewModel)
     }
 
     var body: some View {
+        @Bindable var router = router
         NavigationStack(path: $router.path) {
             ZStack {
                 VStack(spacing: 0) {
@@ -111,7 +112,7 @@ struct TripTypeSelector: View {
 
 // MARK: - Search Card View
 struct SearchCardView: View {
-    @ObservedObject var viewModel: FlightSearchViewModel
+    @Bindable var viewModel: FlightSearchViewModel
     @Binding var showLoadingIndicator: Bool
     @State private var isPresented: Bool = false
     @State private var isErrorPresented: Bool = false
@@ -481,5 +482,5 @@ struct RoundedCorner: Shape {
     )
 
     FlightSearchView(viewModel: viewModel)
-        .environmentObject(Router.shared)
+        .environment(Router.shared)
 }

@@ -10,7 +10,7 @@ import ServiceHandler
 
 struct GuestView: View {
     @State private var isPresented = false
-    @StateObject private var viewModel: FlightSearchViewModel
+    @State private var viewModel: FlightSearchViewModel
 
     init() {
         let service = FlightSearchingRepository(service: NetworkService())
@@ -20,7 +20,7 @@ struct GuestView: View {
             flightRepository: flightRepo,
             stationRepository: stationRepo
         )
-        _viewModel = StateObject(wrappedValue: vm)
+        _viewModel = State(initialValue: vm)
     }
 
     var body: some View {
