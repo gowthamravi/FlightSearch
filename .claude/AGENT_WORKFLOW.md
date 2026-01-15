@@ -195,7 +195,7 @@ curl -H "X-Figma-Token: $TOKEN" \
 
 1. Once the plan is approved, walk through each todo item systematically.
 2. **Write Code following project guidelines**:
-* Use **Swift 5.10** (Swift 6.0 friendly where possible).
+* Use **Swift 6.2** language features.
 * Support **iOS 16.0+** baseline.
 * Follow **SOLID** principles.
 * Never force-unwrap optionals.
