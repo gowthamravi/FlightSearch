@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## AI Agent Workflow
 
 When working on JIRA tickets or implementing new features, **ALWAYS** follow the comprehensive workflow documented in:
-**[.github/AGENT_WORKFLOW.md](.github/AGENT_WORKFLOW.md)**
+**[AGENT_WORKFLOW.md](AGENT_WORKFLOW.md)**
 
 This workflow ensures:
 - Proper MVVM architecture analysis before implementation
