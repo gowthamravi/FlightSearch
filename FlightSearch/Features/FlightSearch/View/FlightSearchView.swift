@@ -229,14 +229,13 @@ struct SearchCardView: View {
 
     private func searchFlights() {
         Task {
-            do {
-                showLoadingIndicator = true
-                try await viewModel.searchFlights()
-                isPresented = true
-                showLoadingIndicator = false
-            } catch {
-                showLoadingIndicator = false
+            showLoadingIndicator = true
+            await viewModel.searchFlights()
+            showLoadingIndicator = false
+            if viewModel.errorMessage != nil {
                 isErrorPresented = true
+            } else {
+                isPresented = true
             }
         }
     }
