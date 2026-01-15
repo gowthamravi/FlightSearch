@@ -13,6 +13,26 @@ This workflow ensures:
 - Comprehensive testing and quality standards
 - Proper PR generation and documentation
 
+## Swift/iOS Implementation References
+
+When implementing code, refer to the guides in the `references/` folder for best practices:
+
+| Guide | Use When |
+|-------|----------|
+| [async-await-basics.md](references/async-await-basics.md) | Implementing async operations |
+| [actors.md](references/actors.md) | Managing shared mutable state |
+| [sendable.md](references/sendable.md) | Passing data across concurrency boundaries |
+| [tasks.md](references/tasks.md) | Creating and managing Swift Tasks |
+| [async-sequences.md](references/async-sequences.md) | Working with AsyncSequence |
+| [threading.md](references/threading.md) | Thread safety and main actor usage |
+| [memory-management.md](references/memory-management.md) | Avoiding retain cycles and leaks |
+| [core-data.md](references/core-data.md) | Core Data operations |
+| [testing.md](references/testing.md) | Writing unit and integration tests |
+| [performance.md](references/performance.md) | Optimizing app performance |
+| [migration.md](references/migration.md) | Migrating legacy code patterns |
+| [linting.md](references/linting.md) | Code style and linting rules |
+| [glossary.md](references/glossary.md) | Terminology reference |
+
 ## Project Overview
 
 FlightSearch is a SwiftUI-based iOS application for searching one-way flights. The app uses the Booking.com RapidAPI for flight search functionality and displays available flights with departure details.
