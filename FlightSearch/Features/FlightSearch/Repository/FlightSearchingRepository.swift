@@ -8,8 +8,9 @@
 import Foundation
 import ServiceHandler
 
+@MainActor
 class FlightSearchingRepository: FlightSearchingRepositoryProtocol {
-    private let service: NetworkServiable
+    private nonisolated(unsafe) let service: NetworkServiable
 
     init(service: NetworkServiable) {
         self.service = service

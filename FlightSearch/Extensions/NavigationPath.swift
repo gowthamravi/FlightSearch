@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+@MainActor
 class Router: ObservableObject {
     @Published var path = NavigationPath()
     static let shared: Router = Router()

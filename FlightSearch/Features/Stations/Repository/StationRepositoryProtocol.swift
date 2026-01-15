@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 protocol StationRepositoryProtocol {
     func loadStations() async throws -> [String: Station]
     func getStation(by code: String) -> Station?

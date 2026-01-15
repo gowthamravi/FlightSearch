@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 final class StationRepository: StationRepositoryProtocol {
     private var stations: [String: Station] = [:]
 

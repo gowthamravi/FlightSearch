@@ -6,6 +6,7 @@
 //
 
 
+@MainActor
 protocol FlightSearchingRepositoryProtocol {
     func fetchStations() async throws -> Stations
     func searchFlight(details: FlightSearchRequest) async throws -> FlightSearchResponse
