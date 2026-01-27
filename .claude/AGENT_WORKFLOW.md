@@ -292,6 +292,40 @@ curl -H "X-Figma-Token: $TOKEN" \
 
 4. **WAIT for user approval** before proceeding to unit tests.
 
+### Step 7.1: Re-verify Design Changes (If Applicable)
+
+**IMPORTANT: If the user reports any design discrepancies or provides updated Figma designs during manual testing:**
+
+1. **Re-fetch the updated Figma design:**
+   - Download the latest full screen image from Figma
+   - Compare against the current implementation
+   - Identify ALL differences between implementation and updated design
+
+2. **Document the design changes:**
+   ```markdown
+   ## Design Changes Identified
+
+   | Component | Current Implementation | Updated Design | Action Required |
+   |-----------|----------------------|----------------|-----------------|
+   | {Element} | {Current state} | {New state} | {Fix needed} |
+   ```
+
+3. **Implement design fixes:**
+   - Update UI components to match the new design
+   - Re-download any changed assets from Figma
+   - Adjust colors, dimensions, spacing as needed
+
+4. **Build and verify:**
+   - Build the project after fixes
+   - Take a screenshot of the updated implementation
+   - Compare side-by-side with Figma design
+   - Ensure ALL design changes are correctly implemented
+
+5. **Report back to user:**
+   - *"I've updated the implementation to match the design changes. Please verify the following updates: {list of changes}."*
+
+6. **Repeat if necessary** until the implementation matches the design exactly.
+
 ---
 
 ## Phase 4: Unit Test Implementation
