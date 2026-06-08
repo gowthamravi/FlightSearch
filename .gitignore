@@ -5,6 +5,10 @@ Config.swift
 # Xcode
 *.xcuserstate
 *.xcuserdatad/
+# Make sure shared schemes are tracked (overrides global ignores)
+!FlightSearch.xcodeproj/
+!FlightSearch.xcodeproj/xcshareddata/
+!FlightSearch.xcodeproj/xcshareddata/**
 DerivedData/
 *.hmap
 *.ipa
