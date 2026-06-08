@@ -2,6 +2,8 @@
 
 A SwiftUI-based iOS application for searching one-way flights using MVVM architecture.
 
+<!-- ci: smoke test for PR build workflow -->
+
 ## Overview
 
 FlightSearch is a modern iOS app that allows users to search for flights, select airports, manage passenger counts, and view flight options. Built with SwiftUI and following the MVVM (Model-View-ViewModel) architectural pattern with a feature-based folder structure.
